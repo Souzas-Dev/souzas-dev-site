@@ -18,7 +18,7 @@ Implementado no projeto:
 - página Sobre (`/sobre`);
 - página Serviços (`/servicos`);
 - página Sites institucionais (`/servicos/sites-institucionais`);
-- página Landing Pages (`/servicos/landing-pages`) — implementada na branch `feat/landing-pages-page`, integração à `main` pendente;
+- página Landing Pages (`/servicos/landing-pages`);
 - background global com animação progressiva;
 - CI com lint e build.
 
