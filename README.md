@@ -1,0 +1,59 @@
+# Souzas Dev — Site
+
+Aplicação oficial da Souzas Dev.
+
+Este repositório será responsável pela nova versão unificada do site,
+incluindo frontend, backend necessário ao site, painel administrativo,
+cases, demonstrações e documentação técnica relacionada.
+
+## Status
+
+Projeto em reconstrução incremental.
+
+Implementado e integrado à `main`:
+
+- fundação da aplicação Next.js;
+- navegação global responsiva;
+- página inicial (`/`);
+- página Sobre (`/sobre`);
+- página Serviços (`/servicos`);
+- página Sites institucionais (`/servicos/sites-institucionais`);
+- background global com animação progressiva;
+- CI com lint e build.
+
+## Stack atual
+
+- Next.js 16;
+- React 19;
+- TypeScript;
+- App Router;
+- ESLint;
+- npm;
+- GitHub Actions.
+
+## Princípios
+
+- organização modular;
+- TypeScript;
+- segurança por padrão;
+- documentação versionada;
+- migração controlada do sistema anterior;
+- projetos conceituais claramente identificados como demonstrações.
+
+## Estrutura
+
+A arquitetura evolui conforme funcionalidades reais são implementadas, evitando abstrações e dependências antecipadas.
+
+## Desenvolvimento
+
+Validações principais:
+
+- `npm run lint`
+- `npm run build`
+
+Mudanças passam por branch própria, Pull Request e CI antes da integração à `main`.
+
+## Documentação
+
+- [Arquitetura do projeto](docs/ARCHITECTURE.md)
+- [Mapa de rotas](docs/ROUTES.md)
