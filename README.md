@@ -10,7 +10,7 @@ cases, demonstrações e documentação técnica relacionada.
 
 Projeto em reconstrução incremental.
 
-Implementado e integrado à `main`:
+Implementado no projeto:
 
 - fundação da aplicação Next.js;
 - navegação global responsiva;
@@ -18,6 +18,7 @@ Implementado e integrado à `main`:
 - página Sobre (`/sobre`);
 - página Serviços (`/servicos`);
 - página Sites institucionais (`/servicos/sites-institucionais`);
+- página Landing Pages (`/servicos/landing-pages`) — implementada na branch `feat/landing-pages-page`, integração à `main` pendente;
 - background global com animação progressiva;
 - CI com lint e build.
 
