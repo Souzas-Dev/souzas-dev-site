@@ -19,6 +19,7 @@ Implementado no projeto:
 - página Serviços (`/servicos`);
 - página Sites institucionais (`/servicos/sites-institucionais`);
 - página Landing Pages (`/servicos/landing-pages`);
+- página Catálogos e cardápios (`/servicos/catalogos-cardapios`);
 - background global com animação progressiva;
 - CI com lint e build.
 
