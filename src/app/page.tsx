@@ -1,494 +1,330 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 
-import { TerminalDemo } from "@/components/home/terminal-demo";
+export const metadata: Metadata = {
+  title: "Souzas Dev | Desenvolvimento web e experiências digitais",
+  description:
+    "Conheça os projetos, os serviços e a trajetória da Souzas Dev. Sites, landing pages e interfaces digitais com clareza, identidade e cuidado.",
+};
 
-export default function Home() {
+const services = [
+  {
+    number: "01",
+    category: "PRESENÇA DIGITAL",
+    title: "Sites institucionais",
+    description:
+      "Uma presença digital clara e responsiva para apresentar sua marca, seus serviços e seus canais de contato.",
+    href: "/servicos/sites-institucionais",
+    action: "Conhecer o serviço",
+  },
+  {
+    number: "02",
+    category: "CAMPANHAS & LANÇAMENTOS",
+    title: "Landing pages",
+    description:
+      "Páginas com conteúdo direto e uma experiência pensada para comunicar uma oferta ou objetivo específico.",
+    href: "/servicos/landing-pages",
+    action: "Conhecer o serviço",
+  },
+  {
+    number: "03",
+    category: "EVOLUÇÃO DIGITAL",
+    title: "Ajustes e melhorias",
+    description:
+      "Refinamentos de interface, responsividade e organização visual em projetos web, conforme o escopo.",
+    href: "/#contato",
+    action: "Conversar sobre melhorias",
+  },
+] as const;
+
+const steps = [
+  {
+    number: "01",
+    title: "Entendimento",
+    description: "Conversamos sobre o contexto, a necessidade e os objetivos do projeto.",
+  },
+  {
+    number: "02",
+    title: "Planejamento",
+    description: "Organizo o conteúdo, a estrutura e as prioridades antes de desenvolver.",
+  },
+  {
+    number: "03",
+    title: "Desenvolvimento",
+    description: "Construo a interface com atenção à experiência, ao código e aos detalhes.",
+  },
+  {
+    number: "04",
+    title: "Revisão e entrega",
+    description: "Valido o resultado, ajusto o necessário e preparo a publicação.",
+  },
+] as const;
+
+export default function HomePage() {
   return (
-    <main id="conteudo-principal">
-      <section className="home-hero">
-        <div className="container home-hero__content">
-          <div className="home-hero__text">
-            <p className="home-hero__eyebrow">
-              Desenvolvimento web em Campo Grande/MS
-            </p>
-
-            <h1>
-              Sites e soluções web para fortalecer
-              <span> a presença digital do seu negócio.</span>
-            </h1>
-
-            <p className="home-hero__description">
-              A Souzas Dev desenvolve sites institucionais, landing pages,
-              catálogos digitais e soluções web personalizadas, com atendimento
-              direto, escopo claro e estrutura preparada para evoluir.
-            </p>
-
-            <div className="home-hero__actions">
-              <Link
-                className="button button--primary"
-                href="/#contato"
-              >
-                Solicitar análise do projeto
-              </Link>
-
-              <Link
-                className="button button--secondary"
-                href="/cases"
-              >
-                Conhecer projetos
-              </Link>
+    <main id="conteudo-principal" className="studio-home">
+      <section id="inicio" className="studio-hero" aria-labelledby="studio-hero-title">
+        <div className="container">
+          <div className="studio-hero__layout">
+            <div className="studio-hero__copy">
+              <p className="studio-kicker">
+                <span className="studio-kicker__dot" aria-hidden="true" />
+                DESENVOLVIMENTO WEB / ESTÚDIO DIGITAL INDEPENDENTE
+              </p>
+              <h1 id="studio-hero-title">
+                Ideias que se transformam em
+                <span> experiências digitais.</span>
+              </h1>
+              <p className="studio-hero__description">
+                Desenvolvo sites e interfaces com identidade, organização e
+                atenção aos detalhes. Uma experiência bem construída começa com
+                uma boa ideia — e evolui com cada escolha.
+              </p>
+              <div className="studio-actions">
+                <Link className="studio-button studio-button--primary" href="/#projetos">
+                  Explorar projetos <span aria-hidden="true">↗</span>
+                </Link>
+                <Link className="studio-button studio-button--outline" href="/#servicos">
+                  Conhecer serviços <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+              <p className="studio-hero__location">
+                Base em Campo Grande, MS · Projetos remotos
+              </p>
             </div>
 
-            <p className="home-hero__note">
-              Atendimento em Campo Grande/MS e remoto para outras regiões.
-            </p>
+            <div className="studio-hero__showcase" aria-hidden="true">
+              <div className="studio-showcase__glow" />
+              <div className="studio-screen">
+                <div className="studio-screen__topbar">
+                  <div className="studio-screen__dots"><i /><i /><i /></div>
+                  <span>souzas.dev / creative-space</span>
+                  <span>↗</span>
+                </div>
+                <div className="studio-screen__body">
+                  <div className="studio-screen__micro">
+                    <span className="studio-screen__spark">✳</span>
+                    <span>DESIGN & CODE</span>
+                    <span>2026 / BR</span>
+                  </div>
+                  <p className="studio-screen__headline">
+                    Beyond the<br /><em>ordinary.</em>
+                  </p>
+                  <p className="studio-screen__description">
+                    Building thoughtful digital spaces.
+                  </p>
+                  <div className="studio-screen__line" />
+                  <div className="studio-screen__tiles">
+                    <div><span>01</span><strong>Discover</strong><small>Strategy & purpose</small></div>
+                    <div><span>02</span><strong>Design</strong><small>Visual identity</small></div>
+                    <div><span>03</span><strong>Build</strong><small>Digital experience</small></div>
+                  </div>
+                </div>
+              </div>
+              <div className="studio-showcase__floating">
+                <span className="studio-showcase__pulse" />
+                INTERFACE EM EVOLUÇÃO
+              </div>
+              <div className="studio-showcase__label">ESTÉTICA + FUNCIONALIDADE</div>
+            </div>
           </div>
-
-          <div className="home-hero__visual">
-            <TerminalDemo />
+          <div className="studio-hero__bottom">
+            <span>01 / 07 — INÍCIO</span>
+            <a href="#sobre">ROLAR PARA EXPLORAR <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
 
-      <section
-        className="home-about"
-        aria-labelledby="home-about-title"
-      >
-        <div className="container home-about__layout">
-          <div className="home-about__heading">
-            <p className="section-eyebrow">
-              Sobre a Souzas Dev
-            </p>
-
-            <h2 id="home-about-title">
-              Tecnologia com clareza, organização e espaço para evoluir.
+      <section id="sobre" className="studio-section studio-about" aria-labelledby="studio-about-title">
+        <div className="container studio-about__grid">
+          <div>
+            <p className="studio-eyebrow"><span>02 /</span> SOBRE</p>
+            <h2 id="studio-about-title" className="studio-heading">
+              Tecnologia com <span>propósito.</span>
             </h2>
           </div>
-
-          <div className="home-about__content">
-            <p>
-              A Souzas Dev é focada no desenvolvimento de soluções web
-              organizadas, responsivas e construídas de acordo com a
-              necessidade de cada projeto.
+          <div className="studio-about__copy">
+            <p className="studio-about__lead">
+              Sou o profissional por trás da Souzas Dev: um projeto que une
+              desenvolvimento web, curiosidade e evolução constante na tecnologia.
             </p>
-
             <p>
-              O trabalho parte de escopo claro, comunicação direta e decisões
-              técnicas que façam sentido tanto no início quanto na evolução da
-              solução.
+              Meu foco está em construir experiências digitais bem organizadas,
+              enquanto aprofundo meus conhecimentos em desenvolvimento,
+              infraestrutura e computação em nuvem.
             </p>
-
-            <Link
-              className="home-about__link"
-              href="/sobre"
-            >
-              Conhecer a Souzas Dev
+            <div className="studio-about__chips" aria-label="Áreas de interesse">
+              <span>Desenvolvimento Web</span>
+              <span>Interfaces</span>
+              <span>Cloud & Infraestrutura</span>
+            </div>
+            <Link href="/sobre" className="studio-text-link">
+              Conhecer minha trajetória <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
       </section>
 
-      <section
-        className="home-services"
-        aria-labelledby="home-services-title"
-      >
+      <section id="servicos" className="studio-section studio-services" aria-labelledby="studio-services-title">
         <div className="container">
-          <div className="home-services__header">
+          <div className="studio-section-top">
             <div>
-              <p className="section-eyebrow">
-                Serviços
-              </p>
-
-              <h2 id="home-services-title">
-                Soluções web pensadas para diferentes momentos do seu negócio.
+              <p className="studio-eyebrow"><span>03 /</span> SERVIÇOS</p>
+              <h2 id="studio-services-title" className="studio-heading">
+                Soluções para ideias <span>que merecem sair do papel.</span>
               </h2>
             </div>
-
-            <p>
-              Da presença institucional a projetos com integrações e recursos
-              específicos, cada solução parte da necessidade real do projeto.
-            </p>
+            <p>Do primeiro site à melhoria de uma interface, cada projeto começa com uma necessidade real.</p>
           </div>
-
-          <div className="home-services__grid">
-            <article className="service-card">
-              <span className="service-card__number">
-                01
-              </span>
-
-              <h3>Sites institucionais</h3>
-
-              <p>
-                Estruturas profissionais para apresentar a empresa, seus
-                serviços e canais de contato com clareza.
-              </p>
-
-              <Link href="/servicos/sites-institucionais">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                02
-              </span>
-
-              <h3>Landing pages</h3>
-
-              <p>
-                Páginas direcionadas para campanhas, ofertas, lançamentos e
-                objetivos específicos de comunicação.
-              </p>
-
-              <Link href="/servicos/landing-pages">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                03
-              </span>
-
-              <h3>Catálogos e cardápios</h3>
-
-              <p>
-                Experiências digitais organizadas para apresentar produtos,
-                serviços ou itens de forma acessível.
-              </p>
-
-              <Link href="/servicos/catalogos-cardapios">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                04
-              </span>
-
-              <h3>Portfólios</h3>
-
-              <p>
-                Espaços digitais para apresentar trabalhos, projetos e
-                especialidades com identidade própria.
-              </p>
-
-              <Link href="/servicos/portfolios">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                05
-              </span>
-
-              <h3>Soluções e integrações</h3>
-
-              <p>
-                Desenvolvimento de recursos web e integrações pensadas para
-                necessidades que vão além de uma página convencional.
-              </p>
-
-              <Link href="/servicos/solucoes-integracoes">
-                Saiba mais
-              </Link>
-            </article>
+          <div className="studio-services__grid">
+            {services.map((service) => (
+              <article className="studio-service-card" key={service.number}>
+                <div className="studio-service-card__top">
+                  <span>{service.number} / 03</span>
+                  <span className="studio-service-card__arrow" aria-hidden="true">↗</span>
+                </div>
+                <div className="studio-service-card__symbol" aria-hidden="true">
+                  <span /><span /><span />
+                </div>
+                <p className="studio-service-card__category">{service.category}</p>
+                <h3>{service.title}</h3>
+                <p className="studio-service-card__description">{service.description}</p>
+                <Link href={service.href} className="studio-text-link">
+                  {service.action} <span aria-hidden="true">↗</span>
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section
-        className="home-process"
-        aria-labelledby="home-process-title"
-      >
+      <section id="projetos" className="studio-section studio-projects" aria-labelledby="studio-projects-title">
         <div className="container">
-          <div className="home-process__header">
-            <p className="section-eyebrow">
-              Como trabalho
-            </p>
-
-            <h2 id="home-process-title">
-              Um processo simples, claro e organizado do início à entrega.
-            </h2>
-          </div>
-
-          <div className="home-process__steps">
-            <article className="process-step">
-              <span>01</span>
-
-              <h3>Entendimento</h3>
-
-              <p>
-                Primeiro vem a necessidade: objetivo, público, contexto e o que
-                realmente precisa ser resolvido.
-              </p>
-            </article>
-
-            <article className="process-step">
-              <span>02</span>
-
-              <h3>Planejamento</h3>
-
-              <p>
-                O projeto ganha estrutura, escopo, prioridades e uma direção
-                técnica compatível com o momento da solução.
-              </p>
-            </article>
-
-            <article className="process-step">
-              <span>03</span>
-
-              <h3>Desenvolvimento</h3>
-
-              <p>
-                A solução é construída por etapas, com organização, validações
-                e atenção à experiência em diferentes dispositivos.
-              </p>
-            </article>
-
-            <article className="process-step">
-              <span>04</span>
-
-              <h3>Entrega e evolução</h3>
-
-              <p>
-                Após a validação, o projeto é preparado para publicação e para
-                continuar evoluindo quando fizer sentido.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="home-projects"
-        aria-labelledby="home-projects-title"
-      >
-        <div className="container">
-          <div className="home-projects__header">
+          <div className="studio-section-top studio-section-top--aligned">
             <div>
-              <p className="section-eyebrow">
-                Projetos
-              </p>
-
-              <h2 id="home-projects-title">
-                Projetos que mostram como uma ideia pode ganhar estrutura.
+              <p className="studio-eyebrow"><span>04 /</span> PORTFÓLIO</p>
+              <h2 id="studio-projects-title" className="studio-heading">
+                Projetos <span>selecionados.</span>
               </h2>
             </div>
-
-            <Link
-              className="home-projects__all"
-              href="/cases"
-            >
-              Ver todos os projetos
+            <Link href="/cases" className="studio-text-link">
+              Ver todos os projetos <span aria-hidden="true">↗</span>
             </Link>
           </div>
-
-          <div className="home-projects__grid">
-            <article className="project-card">
-              <div className="project-card__meta">
-                <span>Projeto próprio</span>
-                <span>Souzas Dev</span>
-              </div>
-
-              <div className="project-card__content">
-                <h3>
-                  Nova presença digital da Souzas Dev
-                </h3>
-
-                <p>
-                  Reconstrução do site oficial com uma base moderna,
-                  responsiva e preparada para evolução contínua.
-                </p>
-
-                <Link href="/cases/souzas-dev">
-                  Conhecer o projeto
-                </Link>
+          <div className="studio-projects__grid">
+            <article className="studio-project">
+              <Link className="studio-project__art studio-project__art--dev" href="/cases/souzas-dev" aria-label="Conhecer o case do site Souzas Dev">
+                <div className="studio-project__mini-browser" aria-hidden="true">
+                  <div className="studio-project__mini-top"><span>✳ SOUZAS.DEV</span><span>MENU ☰</span></div>
+                  <div className="studio-project__mini-content">
+                    <small>PORTFÓLIO / WEB</small>
+                    <strong>Experiências<br /><em>digitais.</em></strong>
+                    <span>DESIGN + DESENVOLVIMENTO ↗</span>
+                  </div>
+                </div>
+              </Link>
+              <div className="studio-project__meta">
+                <div>
+                  <p>PROJETO PRÓPRIO · EM EVOLUÇÃO</p>
+                  <h3>Souzas Dev — Nova presença digital</h3>
+                  <span>Next.js · React · TypeScript</span>
+                </div>
+                <Link href="/cases/souzas-dev" aria-label="Ver case Souzas Dev" className="studio-project__link">↗</Link>
               </div>
             </article>
-
-            <article className="project-card">
-              <div className="project-card__meta">
-                <span>Projeto conceitual</span>
-                <span>Estação Café &amp; Prosa</span>
-              </div>
-
-              <div className="project-card__content">
-                <h3>
-                  Uma experiência digital para apresentar uma cafeteria.
-                </h3>
-
-                <p>
-                  Projeto desenvolvido como demonstração de uma presença web
-                  voltada à apresentação de marca, ambiente e produtos.
-                </p>
-
-                <Link href="/cases/estacao-cafe-prosa">
-                  Conhecer o projeto
-                </Link>
+            <article className="studio-project">
+              <Link className="studio-project__art studio-project__art--cafe" href="/cases/estacao-cafe-prosa" aria-label="Conhecer o case conceitual Estação Café e Prosa">
+                <div className="studio-project__cafe-card" aria-hidden="true">
+                  <span>ESTAÇÃO / CAFÉ & PROSA</span>
+                  <strong>Seu tempo.<br /><em>Seu café.</em></strong>
+                  <span>UMA EXPERIÊNCIA CONCEITUAL</span>
+                </div>
+              </Link>
+              <div className="studio-project__meta">
+                <div>
+                  <p>ESTUDO CONCEITUAL · NÃO COMERCIAL</p>
+                  <h3>Estação Café &amp; Prosa</h3>
+                  <span>Conceito de marca · Interface web</span>
+                </div>
+                <Link href="/cases/estacao-cafe-prosa" aria-label="Ver case Estação Café e Prosa" className="studio-project__link">↗</Link>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section
-        className="home-technologies"
-        aria-labelledby="home-technologies-title"
-      >
+      <section id="tecnologias" className="studio-section studio-skills" aria-labelledby="studio-skills-title">
         <div className="container">
-          <div className="home-technologies__header">
+          <div className="studio-section-top">
             <div>
-              <p className="section-eyebrow">
-                Tecnologias
-              </p>
-
-              <h2 id="home-technologies-title">
-                Uma base moderna, escolhida de acordo com a necessidade do projeto.
+              <p className="studio-eyebrow"><span>05 /</span> TECNOLOGIAS</p>
+              <h2 id="studio-skills-title" className="studio-heading">
+                Ferramentas, prática <span>e evolução.</span>
               </h2>
             </div>
-
-            <p>
-              Tecnologia é ferramenta. A prioridade é construir soluções
-              organizadas, sustentáveis e preparadas para evoluir.
-            </p>
+            <p>A escolha técnica acompanha a necessidade do projeto. Aprendizado e aplicação caminham juntos.</p>
           </div>
-
-          <div className="home-technologies__groups">
-          <div className="technology-group technology-group--cards">
-            <p className="technology-group__label">
-              Em uso
-            </p>
-
-            <div className="technology-cards">
-              <article className="technology-card">
-                <Image
-                  src="/technologies/nextjs.svg"
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-                <div>
-                  <h3>Next.js</h3>
-                  <p>Estrutura principal para aplicações web modernas.</p>
-                </div>
-              </article>
-
-              <article className="technology-card">
-                <Image
-                  src="/technologies/react.svg"
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-                <div>
-                  <h3>React</h3>
-                  <p>Interfaces componentizadas e experiências interativas.</p>
-                </div>
-              </article>
-
-              <article className="technology-card">
-                <Image
-                  src="/technologies/typescript.svg"
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-                <div>
-                  <h3>TypeScript</h3>
-                  <p>Tipagem para código mais previsível e sustentável.</p>
-                </div>
-              </article>
-
-              <article className="technology-card">
-                <Image
-                  src="/technologies/nodejs.svg"
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-                <div>
-                  <h3>Node.js</h3>
-                  <p>APIs e lógica de servidor quando o projeto exige.</p>
-                </div>
-              </article>
-
-              <article className="technology-card">
-                <Image
-                  src="/technologies/git.svg"
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Versionamento e histórico controlado das mudanças.</p>
-                </div>
-              </article>
-
-              <article className="technology-card">
-                <Image
-                  src="/technologies/github.svg"
-                  alt=""
-                  width={30}
-                  height={30}
-                />
-                <div>
-                  <h3>GitHub</h3>
-                  <p>Revisão, integração e organização do fluxo de entrega.</p>
-                </div>
-              </article>
-            </div>
-          </div>
-            <div className="technology-group">
-              <p className="technology-group__label">
-                Evolução prevista
-              </p>
-
-              <ul className="technology-list">
-                <li>PostgreSQL</li>
-                <li>Supabase</li>
-                <li>Drizzle ORM</li>
-                <li>Autenticação própria</li>
-              </ul>
-            </div>
+          <div className="studio-skills__grid">
+            <article className="studio-skill studio-skill--primary">
+              <div className="studio-skill__top"><span>01 / EM USO NO SITE</span><span aria-hidden="true">⌘</span></div>
+              <h3>Desenvolvimento web</h3>
+              <p>Componentes, interfaces responsivas, rotas e organização do código.</p>
+              <div className="studio-skill__tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>CSS</span></div>
+            </article>
+            <article className="studio-skill studio-skill--version">
+              <div className="studio-skill__top"><span>02 / FLUXO DE TRABALHO</span><span aria-hidden="true">◇</span></div>
+              <h3>Versionamento</h3>
+              <p>Histórico, revisão e organização das entregas.</p>
+              <div className="studio-skill__tags"><span>Git</span><span>GitHub</span></div>
+            </article>
+            <article className="studio-skill studio-skill--cloud">
+              <div className="studio-skill__top"><span>03 / EM ESTUDO</span><span aria-hidden="true">☁</span></div>
+              <h3>Cloud &amp; infraestrutura</h3>
+              <p>Uma área de desenvolvimento contínuo na minha trajetória em tecnologia.</p>
+              <div className="studio-skill__tags"><span>Infraestrutura</span><span>Cloud</span></div>
+            </article>
           </div>
         </div>
       </section>
 
-
-
-      <section
-        className="home-contact"
-        id="contato"
-        aria-labelledby="home-contact-title"
-      >
-        <div className="container home-contact__layout">
-          <div className="home-contact__content">
-            <p className="section-eyebrow">
-              Contato
-            </p>
-
-            <h2 id="home-contact-title">
-              Tem um projeto em mente?
-            </h2>
-
-            <p className="home-contact__description">
-              Conte o que você precisa e vamos entender o cenário, o objetivo
-              e o melhor caminho para transformar a ideia em uma solução web.
-            </p>
+      <section id="processo" className="studio-section studio-process" aria-labelledby="studio-process-title">
+        <div className="container">
+          <p className="studio-eyebrow"><span>06 /</span> PROCESSO</p>
+          <h2 id="studio-process-title" className="studio-heading">
+            Da primeira conversa <span>à entrega.</span>
+          </h2>
+          <div className="studio-process__steps">
+            {steps.map((step) => (
+              <article className="studio-process__step" key={step.number}>
+                <span className="studio-process__number">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </article>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="home-contact__actions">
-            <a
-              className="button button--primary"
-              href="mailto:contato@souzasdev.com"
-            >
-              Vamos conversar
-            </a>
+      <section id="contato" className="studio-contact" aria-labelledby="studio-contact-title">
+        <div className="container">
+          <div className="studio-contact__panel">
+            <div className="studio-contact__orb" aria-hidden="true" />
+            <p className="studio-eyebrow"><span>07 /</span> CONTATO</p>
+            <h2 id="studio-contact-title">
+              Tem uma ideia? <span>Vamos conversar.</span>
+            </h2>
+            <p>
+              Conte o que você precisa. Podemos avaliar objetivos, possibilidades e
+              o melhor caminho para transformar sua ideia em uma experiência digital.
+            </p>
+            <div className="studio-actions">
+              <a className="studio-button studio-button--primary" href="mailto:contato@souzasdev.com?subject=Vamos%20conversar%20sobre%20um%20projeto">
+                Iniciar conversa <span aria-hidden="true">↗</span>
+              </a>
+              <a className="studio-button studio-button--outline" href="https://github.com/Souzas-Dev" target="_blank" rel="noopener noreferrer">
+                Explorar GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
