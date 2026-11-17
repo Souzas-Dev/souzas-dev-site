@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navigation = [
@@ -14,12 +13,6 @@ const navigation = [
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setIsMenuOpen(false);
-  }, [pathname]);
-
   useEffect(() => {
     if (!isMenuOpen) return;
 
