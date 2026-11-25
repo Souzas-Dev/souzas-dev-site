@@ -24,6 +24,7 @@ Implementado no projeto:
 - background global com animação progressiva;
 - página 404 em português (`not-found.tsx`);
 - metadata por página (título, descrição, canonical e Open Graph), `sitemap.xml` e `robots.txt`;
+- favicon `<D.>` para abas e favoritos e ícone `<Dev.>` para a tela inicial do celular (`src/app/icon.svg`, `favicon.ico` e `apple-icon.png`);
 - CI com lint e build.
 
 ## Stack atual
