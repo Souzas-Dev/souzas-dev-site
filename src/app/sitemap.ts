@@ -11,6 +11,9 @@ const publicRoutes = [
   "/servicos/sites-institucionais",
   "/servicos/landing-pages",
   "/servicos/catalogos-cardapios",
+  "/cases",
+  "/cases/souzas-dev",
+  "/cases/estacao-cafe-prosa",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

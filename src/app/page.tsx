@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TerminalDemo } from "@/components/home/terminal-demo";
+import { projects } from "@/config/projects";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
@@ -286,52 +287,34 @@ export default function Home() {
                 Projetos que mostram como uma ideia pode ganhar estrutura.
               </h2>
             </div>
+
+            <Link
+              className="home-projects__all"
+              href="/cases"
+            >
+              Ver todos os projetos
+            </Link>
           </div>
 
           <div className="home-projects__grid">
-            <article className="project-card">
-              <div className="project-card__meta">
-                <span>Projeto próprio</span>
-                <span>Souzas Dev</span>
-              </div>
+            {projects.map((project) => (
+              <article className="project-card" key={project.slug}>
+                <div className="project-card__meta">
+                  <span>{project.kind}</span>
+                  <span>{project.name}</span>
+                </div>
 
-              <div className="project-card__content">
-                <h3>
-                  Nova presença digital da Souzas Dev
-                </h3>
+                <div className="project-card__content">
+                  <h3>{project.title}</h3>
 
-                <p>
-                  Reconstrução do site oficial com uma base moderna,
-                  responsiva e preparada para evolução contínua.
-                </p>
+                  <p>{project.summary}</p>
 
-                <span className="status-soon">
-                  Em breve
-                </span>
-              </div>
-            </article>
-
-            <article className="project-card">
-              <div className="project-card__meta">
-                <span>Projeto conceitual</span>
-                <span>Estação Café &amp; Prosa</span>
-              </div>
-
-              <div className="project-card__content">
-                <h3>
-                  Uma experiência digital para apresentar uma cafeteria.
-                </h3>
-
-                <p>
-                  Projeto desenvolvido como demonstração de uma presença web
-                  voltada à apresentação de marca, ambiente e produtos.
-                </p>
-
-                <span className="status-soon">
-                  Em breve
-                </span>
-              </div>
-            </article>
+                  <Link href={`/cases/${project.slug}`}>
+                    Conhecer o projeto
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

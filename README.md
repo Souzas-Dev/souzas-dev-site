@@ -20,6 +20,7 @@ Implementado no projeto:
 - página Sites institucionais (`/servicos/sites-institucionais`);
 - página Landing Pages (`/servicos/landing-pages`);
 - página Catálogos e cardápios (`/servicos/catalogos-cardapios`);
+- páginas de projetos (`/cases`, `/cases/souzas-dev`, `/cases/estacao-cafe-prosa`);
 - background global com animação progressiva;
 - página 404 em português (`not-found.tsx`);
 - metadata por página (título, descrição, canonical e Open Graph), `sitemap.xml` e `robots.txt`;

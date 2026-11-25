@@ -7,6 +7,7 @@ const navigation = [
   { href: "/", label: "Início" },
   { href: "/sobre", label: "Sobre" },
   { href: "/servicos", label: "Serviços" },
+  { href: "/cases", label: "Projetos" },
 ];
 
 export function SiteHeader() {

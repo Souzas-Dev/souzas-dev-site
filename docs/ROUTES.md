@@ -14,6 +14,7 @@ O objetivo é preservar URLs relevantes, evitar regressões e planejar redirects
 - `/servicos/sites-institucionais`: implementada e integrada à `main`;
 - `/servicos/landing-pages`: implementada;
 - `/servicos/catalogos-cardapios`: implementada;
+- `/cases`, `/cases/souzas-dev` e `/cases/estacao-cafe-prosa`: implementadas;
 - demais rotas: planejadas para etapas posteriores.
 
 ---
@@ -41,9 +42,11 @@ O objetivo é preservar URLs relevantes, evitar regressões e planejar redirects
 
 | Rota | Finalidade | Status |
 | --- | --- | --- |
-| `/cases` | Listagem de cases | Manter |
-| `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa | Manter |
-| `/cases/souzas-dev` | Case da própria Souzas Dev | Revisar |
+| `/cases` | Listagem de cases | Implementada |
+| `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa (estudo conceitual) | Implementada |
+| `/cases/souzas-dev` | Case da própria Souzas Dev | Implementada |
+
+A lista de projetos fica em `src/config/projects.ts` e alimenta a home e `/cases`.
 
 ---
 
