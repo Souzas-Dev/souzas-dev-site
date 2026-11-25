@@ -2,6 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TerminalDemo } from "@/components/home/terminal-demo";
+import { createPageMetadata } from "@/lib/seo/page-metadata";
+
+export const metadata = createPageMetadata({
+  title: "Souzas Dev | Desenvolvimento web em Campo Grande/MS",
+  description:
+    "Sites institucionais, landing pages, catálogos digitais e soluções web personalizadas, com atendimento direto e escopo claro.",
+  path: "/",
+});
 
 export default function Home() {
   return (

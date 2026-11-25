@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+import { createPageMetadata } from "@/lib/seo/page-metadata";
+
+export const metadata = createPageMetadata({
   title: "Landing Pages | Souzas Dev",
   description:
     "Landing pages para apresentar campanhas, ofertas e lançamentos com clareza, foco no objetivo e estrutura responsiva.",
-};
+  path: "/servicos/landing-pages",
+});
 
 export default function LandingPagesPage() {
   return (
