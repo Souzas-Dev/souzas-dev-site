@@ -1,5 +1,14 @@
 import Link from "next/link";
 
+import { createPageMetadata } from "@/lib/seo/page-metadata";
+
+export const metadata = createPageMetadata({
+  title: "Sobre | Souzas Dev",
+  description:
+    "Conheça a Souzas Dev, iniciativa de desenvolvimento web de Eduardo Souza, e os princípios que orientam cada projeto.",
+  path: "/sobre",
+});
+
 export default function AboutPage() {
   return (
     <main id="conteudo-principal">

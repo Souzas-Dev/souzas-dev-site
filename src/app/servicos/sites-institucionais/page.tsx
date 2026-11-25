@@ -1,5 +1,14 @@
 import Link from "next/link";
 
+import { createPageMetadata } from "@/lib/seo/page-metadata";
+
+export const metadata = createPageMetadata({
+  title: "Sites institucionais | Souzas Dev",
+  description:
+    "Sites institucionais para apresentar o negócio, seus serviços e canais de contato com clareza, em uma estrutura responsiva e preparada para evoluir.",
+  path: "/servicos/sites-institucionais",
+});
+
 export default function InstitutionalSitesPage() {
   return (
     <main id="conteudo-principal">

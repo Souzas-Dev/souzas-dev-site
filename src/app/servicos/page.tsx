@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+import { createPageMetadata } from "@/lib/seo/page-metadata";
+
+export const metadata = createPageMetadata({
+  title: "Serviços | Souzas Dev",
+  description:
+    "Sites institucionais, landing pages, catálogos, portfólios e soluções web estruturados de acordo com a necessidade de cada projeto.",
+  path: "/servicos",
+});
 
 export default function ServicesPage() {
   return (
