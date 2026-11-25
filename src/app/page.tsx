@@ -34,9 +34,9 @@ export default function Home() {
 
               <Link
                 className="button button--secondary"
-                href="/cases"
+                href="/servicos"
               >
-                Conhecer projetos
+                Conhecer os serviços
               </Link>
             </div>
 
@@ -175,9 +175,9 @@ export default function Home() {
                 especialidades com identidade própria.
               </p>
 
-              <Link href="/servicos/portfolios">
-                Saiba mais
-              </Link>
+              <span className="status-soon">
+                Em breve
+              </span>
             </article>
 
             <article className="service-card">
@@ -192,9 +192,9 @@ export default function Home() {
                 necessidades que vão além de uma página convencional.
               </p>
 
-              <Link href="/servicos/solucoes-integracoes">
-                Saiba mais
-              </Link>
+              <span className="status-soon">
+                Em breve
+              </span>
             </article>
           </div>
         </div>
@@ -278,13 +278,6 @@ export default function Home() {
                 Projetos que mostram como uma ideia pode ganhar estrutura.
               </h2>
             </div>
-
-            <Link
-              className="home-projects__all"
-              href="/cases"
-            >
-              Ver todos os projetos
-            </Link>
           </div>
 
           <div className="home-projects__grid">
@@ -304,9 +297,9 @@ export default function Home() {
                   responsiva e preparada para evolução contínua.
                 </p>
 
-                <Link href="/cases/souzas-dev">
-                  Conhecer o projeto
-                </Link>
+                <span className="status-soon">
+                  Em breve
+                </span>
               </div>
             </article>
 
@@ -326,9 +319,9 @@ export default function Home() {
                   voltada à apresentação de marca, ambiente e produtos.
                 </p>
 
-                <Link href="/cases/estacao-cafe-prosa">
-                  Conhecer o projeto
-                </Link>
+                <span className="status-soon">
+                  Em breve
+                </span>
               </div>
             </article>
           </div>
