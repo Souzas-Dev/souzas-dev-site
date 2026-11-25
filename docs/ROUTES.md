@@ -13,6 +13,7 @@ O objetivo é preservar URLs relevantes, evitar regressões e planejar redirects
 - `/servicos`: implementada e integrada à `main`;
 - `/servicos/sites-institucionais`: implementada e integrada à `main`;
 - `/servicos/landing-pages`: implementada;
+- `/servicos/catalogos-cardapios`: implementada;
 - demais rotas: planejadas para etapas posteriores.
 
 ---
