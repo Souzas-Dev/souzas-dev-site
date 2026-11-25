@@ -3,6 +3,7 @@ import Link from "next/link";
 const footerNavigation = [
   { href: "/sobre", label: "Sobre" },
   { href: "/servicos", label: "Serviços" },
+  { href: "/cases", label: "Projetos" },
 ];
 
 export function SiteFooter() {

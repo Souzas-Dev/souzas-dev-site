@@ -1668,6 +1668,7 @@ main,
   max-width: 520px;
 }
 
+.project-card__content h2,
 .project-card__content h3 {
   margin: 0;
 
