@@ -86,7 +86,7 @@ As rotas administrativas serão reconstruídas em etapa própria, com autentica�
 | `/robots.txt` | Diretivas para crawlers | Implementada em `src/app/robots.ts` |
 | `/sitemap.xml` | Sitemap público | Implementada em `src/app/sitemap.ts` |
 
-O sitemap lista apenas rotas publicadas. Ao publicar uma nova página pública, adicione o caminho em `src/app/sitemap.ts`.
+O sitemap lista apenas rotas publicadas. Ao publicar uma nova página pública, adicione o caminho em `src/app/sitemap.ts` e crie o `opengraph-image.tsx` da rota (ver `src/lib/seo/og-image.tsx`).
 
 ---
 ## 7. Redirects

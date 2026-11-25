@@ -29,5 +29,11 @@ export function createPageMetadata({
       description,
       url: path,
     },
+    // Cartão grande no X/Twitter; a imagem vem do opengraph-image da rota.
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
