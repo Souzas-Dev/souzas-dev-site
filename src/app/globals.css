@@ -9,6 +9,10 @@
   --primary-light: #a78bfa;
   --primary-dark: #6d28d9;
 
+  /* Tons para fundo de botão com texto branco (contraste >= 4,5:1). */
+  --primary-strong: #7c3aed;
+  --primary-deep: #5b21b6;
+
   --secondary: #38bdf8;
 
   --text: #f8fafc;
@@ -34,6 +38,9 @@
 
 html {
   scroll-behavior: smooth;
+
+  /* Evita que âncoras (ex.: /#contato) fiquem sob o header fixo. */
+  scroll-padding-top: var(--header-height);
 }
 
 body {
@@ -44,7 +51,7 @@ body {
   color: var(--text);
 
   font-family:
-    Inter,
+    var(--font-inter),
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
@@ -497,7 +504,7 @@ img {
   background:
     linear-gradient(
       135deg,
-      var(--primary),
+      var(--primary-strong),
       var(--primary-dark)
     );
 
@@ -512,8 +519,8 @@ img {
   background:
     linear-gradient(
       135deg,
-      var(--primary-light),
-      var(--primary)
+      var(--primary-dark),
+      var(--primary-deep)
     );
 }
 
