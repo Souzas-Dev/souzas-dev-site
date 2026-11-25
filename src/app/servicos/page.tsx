@@ -90,9 +90,9 @@ export default function ServicesPage() {
                   Sites para apresentar trabalho, especialidades, projetos e
                   identidade profissional.
                 </p>
-                <Link href="/servicos/portfolios">
-                  Conhecer o serviço
-                </Link>
+                <span className="status-soon">
+                  Em breve
+                </span>
               </div>
             </article>
 
@@ -104,9 +104,9 @@ export default function ServicesPage() {
                   Recursos web desenvolvidos para necessidades que vão além de
                   páginas institucionais tradicionais.
                 </p>
-                <Link href="/servicos/solucoes-integracoes">
-                  Conhecer o serviço
-                </Link>
+                <span className="status-soon">
+                  Em breve
+                </span>
               </div>
             </article>
           </div>
