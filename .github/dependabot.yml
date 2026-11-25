@@ -10,6 +10,19 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore(deps)
+    ignore:
+      # @types/node acompanha a versão do Node usada no projeto
+      # (engines: >=24 <25). Atualize junto com o Node, não sozinho.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint ainda não suporta TypeScript 7.
+      # Remova esta regra quando houver suporte.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # Os plugins do eslint-config-next (import, jsx-a11y, react)
+      # ainda aceitam no máximo ESLint 9. Remova quando suportarem 10.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
     groups:
       next:
         patterns:
