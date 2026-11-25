@@ -134,6 +134,7 @@ Estrutura atual:
 
 - `lib/motion`: política compartilhada para decidir quando animações podem ser executadas;
 - `lib/seo`: geração da metadata padrão das páginas públicas (título, descrição, canonical e Open Graph).
+- `lib/seo/og-image.tsx`: modelo das imagens de compartilhamento. Cada rota pública tem um `opengraph-image.tsx` que informa etiqueta, título, frase e caminho; as imagens são geradas no build. As fontes usadas nelas ficam em `src/assets/fonts/og` (recortes de Inter e JetBrains Mono, licença OFL).
 
 Animações seguem progressive enhancement: a interface permanece funcional e visualmente coerente sem movimento, e a animação é ativada somente quando o ambiente permite.
 
