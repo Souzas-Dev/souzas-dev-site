@@ -228,9 +228,11 @@ Essa stack ainda não faz parte da fundação instalada e deverá ser incorporad
 
 ## 15. Autenticação
 
-O painel administrativo utilizará autenticação própria.
+A forma de implementar a autenticação do painel administrativo ainda está em aberto e será decidida antes da etapa de autenticação.
 
-Planejamento atual:
+Diretriz: não implementar sessão, armazenamento de senha e proteção contra força bruta do zero. Esses mecanismos concentram falhas graves quando feitos manualmente. A decisão deve avaliar primeiro soluções consolidadas, como o Supabase Auth (já previsto na stack de persistência) ou uma biblioteca de autenticação mantida pela comunidade, e ser registrada neste documento.
+
+Requisitos que a solução escolhida deve atender:
 
 - autenticação server-side;
 - sessões persistentes;

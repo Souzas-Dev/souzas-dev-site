@@ -452,7 +452,7 @@ export default function Home() {
                 <li>PostgreSQL</li>
                 <li>Supabase</li>
                 <li>Drizzle ORM</li>
-                <li>Autenticação própria</li>
+                <li>Autenticação server-side</li>
               </ul>
             </div>
           </div>
