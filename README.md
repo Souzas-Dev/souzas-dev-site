@@ -21,6 +21,8 @@ Implementado no projeto:
 - página Landing Pages (`/servicos/landing-pages`);
 - página Catálogos e cardápios (`/servicos/catalogos-cardapios`);
 - background global com animação progressiva;
+- página 404 em português (`not-found.tsx`);
+- metadata por página (título, descrição, canonical e Open Graph), `sitemap.xml` e `robots.txt`;
 - CI com lint e build.
 
 ## Stack atual

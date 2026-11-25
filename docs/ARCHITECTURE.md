@@ -132,7 +132,8 @@ Responsável por infraestrutura e integrações compartilhadas.
 
 Estrutura atual:
 
-- `lib/motion`: política compartilhada para decidir quando animações podem ser executadas.
+- `lib/motion`: política compartilhada para decidir quando animações podem ser executadas;
+- `lib/seo`: geração da metadata padrão das páginas públicas (título, descrição, canonical e Open Graph).
 
 Animações seguem progressive enhancement: a interface permanece funcional e visualmente coerente sem movimento, e a animação é ativada somente quando o ambiente permite.
 
@@ -157,6 +158,10 @@ Inclui, quando necessário:
 - leitura e validação de variáveis de ambiente;
 - constantes globais;
 - configuração de serviços.
+
+Estrutura atual:
+
+- `config/site.ts`: nome, descrição, idioma e URL pública do site. A URL pode ser sobrescrita pela variável de ambiente `SITE_URL` no build.
 
 ---
 
@@ -228,9 +233,11 @@ Essa stack ainda não faz parte da fundação instalada e deverá ser incorporad
 
 ## 15. Autenticação
 
-O painel administrativo utilizará autenticação própria.
+A forma de implementar a autenticação do painel administrativo ainda está em aberto e será decidida antes da etapa de autenticação.
 
-Planejamento atual:
+Diretriz: não implementar sessão, armazenamento de senha e proteção contra força bruta do zero. Esses mecanismos concentram falhas graves quando feitos manualmente. A decisão deve avaliar primeiro soluções consolidadas, como o Supabase Auth (já previsto na stack de persistência) ou uma biblioteca de autenticação mantida pela comunidade, e ser registrada neste documento.
+
+Requisitos que a solução escolhida deve atender:
 
 - autenticação server-side;
 - sessões persistentes;

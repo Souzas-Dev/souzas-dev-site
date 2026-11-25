@@ -7,11 +7,10 @@ out/
 next-env.d.ts
 
 # Environment
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# Ignora qualquer variação (.env, .env.local, .env.production...).
+# Apenas o modelo sem valores reais pode ser versionado.
+.env*
+!.env.example
 
 # Logs
 npm-debug.log*

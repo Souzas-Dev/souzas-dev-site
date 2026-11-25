@@ -79,9 +79,11 @@ As rotas administrativas serão reconstruídas em etapa própria, com autentica�
 
 | Rota | Finalidade | Status |
 | --- | --- | --- |
-| `/404` | Página de não encontrado | Substituir por `not-found.tsx` |
-| `/robots.txt` | Diretivas para crawlers | Migrar para `robots.ts` |
-| `/sitemap.xml` | Sitemap público | Migrar para `sitemap.ts` |
+| `/404` | Página de não encontrado | Implementada em `src/app/not-found.tsx` |
+| `/robots.txt` | Diretivas para crawlers | Implementada em `src/app/robots.ts` |
+| `/sitemap.xml` | Sitemap público | Implementada em `src/app/sitemap.ts` |
+
+O sitemap lista apenas rotas publicadas. Ao publicar uma nova página pública, adicione o caminho em `src/app/sitemap.ts`.
 
 ---
 ## 7. Redirects
