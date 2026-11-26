@@ -2,69 +2,113 @@
 
 Aplicação oficial da Souzas Dev.
 
-Este repositório será responsável pela nova versão unificada do site,
-incluindo frontend, backend necessário ao site, painel administrativo,
-cases, demonstrações e documentação técnica relacionada.
+Este repositório concentra a nova versão unificada do site: páginas
+públicas, cases, demonstrações e, em etapas futuras, o backend necessário
+ao site e o painel administrativo, além da documentação técnica
+relacionada.
 
 ## Status
 
-Projeto em reconstrução incremental.
+Projeto em reconstrução incremental. O site anterior continua como
+referência até a migração ser concluída (ver
+[Arquitetura § Migração](docs/ARCHITECTURE.md#16-migração)).
 
-Implementado no projeto:
+Implementado:
 
-- fundação da aplicação Next.js;
-- navegação global responsiva;
-- página inicial (`/`);
-- página Sobre (`/sobre`);
-- página Serviços (`/servicos`);
-- página Sites institucionais (`/servicos/sites-institucionais`);
-- página Landing Pages (`/servicos/landing-pages`);
-- página Catálogos e cardápios (`/servicos/catalogos-cardapios`);
-- páginas de projetos (`/cases`, `/cases/souzas-dev`, `/cases/estacao-cafe-prosa`);
-- background global com animação progressiva;
-- página 404 em português (`not-found.tsx`);
-- metadata por página (título, descrição, canonical e Open Graph), `sitemap.xml` e `robots.txt`;
-- imagem de compartilhamento (Open Graph) gerada no build para cada página pública;
-- favicon `<D.>` para abas e favoritos e ícone `<Dev.>` para a tela inicial do celular (`src/app/icon.svg`, `favicon.ico` e `apple-icon.png`);
-- dados estruturados (schema.org) com o perfil do negócio em todas as páginas;
-- acessibilidade: link para pular ao conteúdo, foco visível, página atual marcada no menu e menu mobile com Esc;
-- testes de fumaça sobre o build (`tests/smoke.test.mjs`);
-- CI com auditoria de dependências, lint, build e testes.
+- páginas públicas: início, sobre, serviços (com três páginas de
+  serviço) e projetos (com dois cases); a lista completa está no
+  [mapa de rotas](docs/ROUTES.md);
+- página 404 em português;
+- navegação responsiva, com a página atual marcada no menu e menu mobile
+  que fecha com Esc ou toque fora;
+- background de código e terminal animados, desligados quando o sistema
+  pede menos movimento, economia de dados ou em aparelhos limitados;
+- acessibilidade: link para pular ao conteúdo, foco visível por teclado e
+  estrutura semântica de títulos;
+- SEO: título, descrição, canonical e Open Graph por página, imagem de
+  compartilhamento gerada no build para cada rota, dados estruturados
+  (schema.org), `sitemap.xml` e `robots.txt`;
+- ícones: favicon `<D.>` e ícone `<Dev.>` para a tela inicial do celular;
+- cabeçalhos de segurança (CSP parcial, HSTS, `X-Frame-Options` e outros);
+- testes de fumaça sobre o build de produção;
+- CI com auditoria de dependências, lint, build e testes, e Dependabot
+  semanal.
 
-## Stack atual
+O contato é feito por e-mail (`mailto:`); o formulário de contato está
+planejado para uma etapa posterior.
 
-- Next.js 16;
-- React 19;
-- TypeScript;
-- App Router;
-- ESLint;
-- npm;
-- GitHub Actions.
+## Stack
 
-## Princípios
-
-- organização modular;
-- TypeScript;
-- segurança por padrão;
-- documentação versionada;
-- migração controlada do sistema anterior;
-- projetos conceituais claramente identificados como demonstrações.
+- Next.js 16 (App Router), React 19 e TypeScript (modo estrito);
+- CSS puro, organizado por área em `src/styles`;
+- ESLint (configuração `eslint-config-next`);
+- testes com o executor nativo do Node (`node:test`);
+- Node.js 24 e npm;
+- GitHub Actions e Dependabot.
 
 ## Estrutura
 
-A arquitetura evolui conforme funcionalidades reais são implementadas, evitando abstrações e dependências antecipadas.
+```text
+src/
+├── app/          rotas, layout, metadata, sitemap, robots e imagens Open Graph
+├── components/   componentes compartilhados (site, home, páginas de serviço, SEO)
+├── config/       dados do site, rotas públicas, serviços e projetos
+├── lib/          SEO (metadata e imagens) e política de animação
+├── styles/       CSS por área, importado por src/app/globals.css
+└── assets/       fontes usadas nas imagens Open Graph
+public/           arquivos estáticos (ícones das tecnologias)
+tests/            testes de fumaça
+docs/             arquitetura e mapa de rotas
+```
+
+Detalhes de cada pasta em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Desenvolvimento
 
-Validações principais:
+Requisitos: Node.js 24 e npm.
 
-- `npm run lint`
-- `npm run build`
-- `npm test` (depois do build: sobe o servidor de produção e verifica rotas, metadata e cabeçalhos)
+```powershell
+npm ci
+```
 
-Variáveis de ambiente opcionais estão documentadas em `.env.example`.
+```powershell
+npm run dev
+```
 
-Mudanças passam por branch própria, Pull Request e CI antes da integração à `main`.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | servidor de desenvolvimento em `http://localhost:3000` |
+| `npm run lint` | ESLint |
+| `npm run build` | build de produção (inclui checagem de tipos) |
+| `npm start` | serve o build de produção |
+| `npm test` | testes de fumaça; exige `npm run build` antes |
+
+`npm test` sobe o servidor de produção em uma porta livre e verifica cada
+página pública (status, título, metadata, imagem de compartilhamento,
+dados estruturados, acessibilidade básica), sitemap, robots, 404 e
+cabeçalhos de segurança.
+
+### Variáveis de ambiente
+
+Nenhuma é obrigatória. O modelo está em [`.env.example`](.env.example):
+
+| Variável | Uso |
+| --- | --- |
+| `SITE_URL` | URL pública usada em canonical, Open Graph, sitemap e robots. Padrão: `https://souzasdev.com`. |
+| `NEXT_ALLOWED_DEV_ORIGINS` | Origens extras liberadas no `next dev`, separadas por vírgula. |
+
+### Fluxo de mudanças
+
+Mudanças passam por branch própria e Pull Request. O CI
+(`.github/workflows/ci.yml`) roda em cada PR e na `main`:
+
+1. `npm audit --omit=dev --audit-level=high`;
+2. `npm run lint`;
+3. `npm run build`;
+4. `npm test`.
+
+Ao publicar uma nova página, siga o checklist em
+[docs/ROUTES.md](docs/ROUTES.md#checklist-para-publicar-uma-nova-página).
 
 ## Documentação
 
