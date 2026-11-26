@@ -34,3 +34,6 @@ Thumbs.db
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Vercel (vínculo local criado por `vercel link`)
+.vercel

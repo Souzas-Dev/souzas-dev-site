@@ -465,7 +465,57 @@ automaticamente.
 
 ---
 
-## 19. Decisões futuras
+## 19. Deploy e domínio
+
+Hospedagem na Vercel (time `Souzas-Dev`, plano Hobby), projeto
+`souzas-dev-site`, conectado a este repositório do GitHub.
+
+- **Produção:** cada push na `main` (ou seja, cada PR mesclado) gera um
+  deploy de produção automaticamente. O CI e o deploy são independentes;
+  por isso, mudanças entram na `main` somente via PR com CI aprovado.
+- **Preview:** cada PR recebe um deploy de preview, protegido pela
+  autenticação da Vercel (acessível apenas para membros do time).
+- **Node.js:** 24.x nas configurações do projeto, igual ao `engines` do
+  `package.json`.
+- **Variáveis de ambiente:** nenhuma é necessária em produção; o site usa
+  o `SITE_URL` padrão (`https://souzasdev.com`).
+
+### Domínios
+
+| Domínio | Comportamento |
+| --- | --- |
+| `souzasdev.com` | Domínio principal (canonical, sitemap, Open Graph) |
+| `www.souzasdev.com` | Redirect permanente (308) para `souzasdev.com` |
+| `souzas-dev-site.vercel.app` | Endereço padrão da Vercel |
+
+HTTP é redirecionado para HTTPS pela Vercel, que também emite os
+certificados.
+
+DNS gerenciado fora da Vercel (nameservers `dns-parking.com`, da
+Hostinger):
+
+| Tipo | Nome | Valor |
+| --- | --- | --- |
+| A | `@` | `216.198.79.1` |
+| CNAME | `www` | `c9d282ae81c52fd1.vercel-dns-017.com` |
+
+Se algum desses registros mudar, o domínio sai do ar. Os valores
+esperados aparecem em Vercel → projeto → Settings → Domains.
+
+### Operação
+
+Com a Vercel CLI (`npm i -g vercel`, `vercel login` e `vercel link`
+na pasta do projeto; a pasta `.vercel` criada fica fora do Git):
+
+- `vercel deploy --prod`: deploy manual de produção a partir dos
+  arquivos locais;
+- `vercel ls`: lista os deploys;
+- `vercel rollback`: volta a produção para o deploy anterior;
+- `vercel domains inspect souzasdev.com`: situação do domínio.
+
+---
+
+## 20. Decisões futuras
 
 As seguintes decisões serão tomadas somente quando chegarmos às
 respectivas etapas:
@@ -477,8 +527,8 @@ respectivas etapas:
 - estratégia de cache;
 - observabilidade;
 - testes além dos de fumaça (componentes, ponta a ponta);
-- deploy e ambientes (hospedagem prevista na Vercel, com o domínio
-  `souzasdev.com`);
+- ambientes além de produção e preview (ex.: homologação com `SITE_URL`
+  próprio);
 - migração das demonstrações existentes.
 
 Evitar decisões antecipadas ajuda a manter a arquitetura proporcional às
@@ -486,7 +536,7 @@ necessidades reais do projeto.
 
 ---
 
-## 20. Evolução do documento
+## 21. Evolução do documento
 
 Este documento deve evoluir junto com a aplicação.
 
