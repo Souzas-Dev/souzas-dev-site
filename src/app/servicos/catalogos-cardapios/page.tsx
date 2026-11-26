@@ -1,9 +1,13 @@
-import Link from "next/link";
-
+import {
+  ServicePageCta,
+  ServicePageHero,
+  ServicePagePurpose,
+  ServicePageScope,
+} from "@/components/service-page/service-page-sections";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Catálogos e Cardápios | Souzas Dev",
+  title: "Catálogos e cardápios",
   description:
     "Catálogos e cardápios digitais para organizar produtos, serviços e informações em uma experiência responsiva.",
   path: "/servicos/catalogos-cardapios",
@@ -11,46 +15,46 @@ export const metadata = createPageMetadata({
 
 const aplicacoes = [
   {
-    titulo: "Catálogos de produtos",
-    descricao:
+    title: "Catálogos de produtos",
+    description:
       "Organização de itens em categorias, com imagens, descrições e informações relevantes para o público.",
   },
   {
-    titulo: "Cardápios digitais",
-    descricao:
+    title: "Cardápios digitais",
+    description:
       "Apresentação clara de pratos, bebidas, opções e informações de estabelecimentos.",
   },
   {
-    titulo: "Catálogos de serviços",
-    descricao:
+    title: "Catálogos de serviços",
+    description:
       "Estrutura para apresentar serviços, especialidades e formas de atendimento.",
   },
   {
-    titulo: "Canais de contato",
-    descricao:
+    title: "Canais de contato",
+    description:
       "Caminhos para acessar WhatsApp, telefone ou outros meios de atendimento definidos pelo negócio.",
   },
 ];
 
 const etapas = [
   {
-    titulo: "Levantamento do conteúdo",
-    descricao:
+    title: "Levantamento do conteúdo",
+    description:
       "Identificação dos produtos, serviços, categorias e informações que serão apresentados.",
   },
   {
-    titulo: "Organização da navegação",
-    descricao:
+    title: "Organização da navegação",
+    description:
       "Definição de uma estrutura que facilite a localização das informações.",
   },
   {
-    titulo: "Interface responsiva",
-    descricao:
+    title: "Interface responsiva",
+    description:
       "Apresentação adaptada para celulares, tablets e computadores.",
   },
   {
-    titulo: "Recursos adicionais",
-    descricao:
+    title: "Recursos adicionais",
+    description:
       "Filtros, buscas e integrações podem ser avaliados conforme a necessidade de cada projeto.",
   },
 ];
@@ -58,114 +62,37 @@ const etapas = [
 export default function CatalogosCardapiosPage() {
   return (
     <main id="conteudo-principal">
-      <section className="service-page-hero">
-        <div className="container service-page-hero__layout">
-          <div>
-            <p className="section-eyebrow">Catálogos e cardápios</p>
-            <h1>
-              Seus produtos e serviços apresentados com clareza.
-            </h1>
-          </div>
+      <ServicePageHero
+        eyebrow="Catálogos e cardápios"
+        title="Seus produtos e serviços apresentados com clareza."
+        paragraphs={[
+          "Catálogos e cardápios digitais organizam informações para facilitar a consulta e a apresentação do que seu negócio oferece.",
+          "Cada projeto considera o conteúdo disponível, o público e os canais de atendimento necessários.",
+        ]}
+        action={{ href: "/#contato", label: "Conversar sobre um projeto" }}
+      />
 
-          <div className="service-page-hero__content">
-            <p>
-              Catálogos e cardápios digitais organizam informações
-              para facilitar a consulta e a apresentação do que
-              seu negócio oferece.
-            </p>
-            <p>
-              Cada projeto considera o conteúdo disponível,
-              o público e os canais de atendimento necessários.
-            </p>
-            <Link className="button button--primary" href="/#contato">
-              Conversar sobre um projeto
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServicePagePurpose
+        id="catalogos-purpose-title"
+        eyebrow="Aplicações"
+        title="Informações organizadas para diferentes negócios."
+        items={aplicacoes}
+      />
 
-      <section
-        className="service-page-purpose"
-        aria-labelledby="catalogos-purpose-title"
-      >
-        <div className="container">
-          <div className="service-page-purpose__header">
-            <p className="section-eyebrow">Aplicações</p>
-            <h2 id="catalogos-purpose-title">
-              Informações organizadas para diferentes negócios.
-            </h2>
-          </div>
+      <ServicePageScope
+        id="catalogos-scope-title"
+        eyebrow="Estrutura do projeto"
+        title="Uma experiência definida a partir do conteúdo."
+        description="A solução deve facilitar a consulta sem adicionar funcionalidades desnecessárias."
+        items={etapas}
+      />
 
-          <div className="service-page-purpose__list">
-            {aplicacoes.map((item, index) => (
-              <article key={item.titulo}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{item.titulo}</h3>
-                  <p>{item.descricao}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="service-page-scope"
-        aria-labelledby="catalogos-scope-title"
-      >
-        <div className="container service-page-scope__layout">
-          <div className="service-page-scope__heading">
-            <p className="section-eyebrow">Estrutura do projeto</p>
-            <h2 id="catalogos-scope-title">
-              Uma experiência definida a partir do conteúdo.
-            </h2>
-            <p>
-              A solução deve facilitar a consulta sem adicionar
-              funcionalidades desnecessárias.
-            </p>
-          </div>
-
-          <div className="service-page-scope__content">
-            {etapas.map((item, index) => (
-              <article key={item.titulo}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{item.titulo}</h3>
-                  <p>{item.descricao}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="service-page-cta"
-        aria-labelledby="catalogos-cta-title"
-      >
-        <div className="container service-page-cta__layout">
-          <div>
-            <p className="section-eyebrow">Próximo passo</p>
-            <h2 id="catalogos-cta-title">
-              Quer apresentar seus produtos ou serviços online?
-            </h2>
-            <p>
-              Podemos entender sua necessidade e definir uma
-              estrutura digital adequada ao seu negócio.
-            </p>
-          </div>
-
-          <div className="service-page-cta__actions">
-            <Link className="button button--primary" href="/#contato">
-              Conversar sobre um projeto
-            </Link>
-            <Link className="button button--secondary" href="/servicos">
-              Ver todos os serviços
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ServicePageCta
+        id="catalogos-cta-title"
+        title="Quer apresentar seus produtos ou serviços online?"
+        description="Podemos entender sua necessidade e definir uma estrutura digital adequada ao seu negócio."
+        secondaryAction={{ href: "/servicos", label: "Ver todos os serviços" }}
+      />
     </main>
   );
 }

@@ -1,12 +1,19 @@
 import Link from "next/link";
 
+import { siteConfig } from "@/config/site";
+
 const footerNavigation = [
   { href: "/sobre", label: "Sobre" },
   { href: "/servicos", label: "Serviços" },
   { href: "/cases", label: "Projetos" },
 ];
 
+// As páginas são geradas no build; o ano é o do último deploy.
+const currentYear = new Date().getFullYear();
+
 export function SiteFooter() {
+  const { contact, founder, social } = siteConfig;
+
   return (
     <footer className="site-footer">
       <div className="container site-footer__content">
@@ -15,7 +22,7 @@ export function SiteFooter() {
             className="site-footer__brand-link"
             href="/"
           >
-            Souzas Dev
+            {siteConfig.name}
           </Link>
 
           <p>
@@ -23,8 +30,8 @@ export function SiteFooter() {
           </p>
 
           <div className="site-footer__owner">
-            <strong>Eduardo Souza</strong>
-            <span>Fundador e Desenvolvedor Web</span>
+            <strong>{founder.name}</strong>
+            <span>{founder.role}</span>
           </div>
         </div>
 
@@ -51,32 +58,27 @@ export function SiteFooter() {
             Contato
           </p>
 
-          <p>Campo Grande — MS</p>
+          <p>{contact.city} — {contact.region}</p>
 
-          <a href="mailto:contato@souzasdev.com">
-            contato@souzasdev.com
+          <a href={`mailto:${contact.email}`}>
+            {contact.email}
           </a>
 
-          <a
-            href="https://github.com/Souzas-Dev"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-
-          <a
-            href="https://www.instagram.com/souzasdev/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram
-          </a>
+          {social.map((profile) => (
+            <a
+              key={profile.href}
+              href={profile.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {profile.label}
+            </a>
+          ))}
         </div>
       </div>
 
       <div className="container site-footer__bottom">
-        <p>© Souzas Dev.</p>
+        <p>© {currentYear} {siteConfig.name}.</p>
 
         <p>Tecnologia para transformar ideias.</p>
 

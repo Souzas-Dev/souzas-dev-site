@@ -1,9 +1,10 @@
 import Link from "next/link";
 
+import { services } from "@/config/services";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Serviços | Souzas Dev",
+  title: "Serviços",
   description:
     "Sites institucionais, landing pages, catálogos, portfólios e soluções web estruturados de acordo com a necessidade de cada projeto.",
   path: "/servicos",
@@ -40,75 +41,23 @@ export default function ServicesPage() {
           </div>
 
           <div className="services-list__grid">
-            <article className="service-detail">
-              <span>01</span>
-              <div>
-                <h3>Sites institucionais</h3>
-                <p>
-                  Presença digital organizada para apresentar sua empresa,
-                  serviços e informações com clareza.
-                </p>
-                <Link href="/servicos/sites-institucionais">
-                  Conhecer o serviço
-                </Link>
-              </div>
-            </article>
+            {services.map((service, index) => (
+              <article className="service-detail" key={service.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
 
-            <article className="service-detail">
-              <span>02</span>
-              <div>
-                <h3>Landing pages</h3>
-                <p>
-                  Páginas focadas em apresentar uma oferta, campanha ou objetivo
-                  específico de forma direta.
-                </p>
-                <Link href="/servicos/landing-pages">
-                  Conhecer o serviço
-                </Link>
-              </div>
-            </article>
+                <div>
+                  <h3>{service.title}</h3>
 
-            <article className="service-detail">
-              <span>03</span>
-              <div>
-                <h3>Catálogos e cardápios</h3>
-                <p>
-                  Estruturas digitais para organizar produtos, serviços,
-                  informações e formas de contato.
-                </p>
-                <Link href="/servicos/catalogos-cardapios">
-                  Conhecer o serviço
-                </Link>
-              </div>
-            </article>
+                  <p>{service.description}</p>
 
-            <article className="service-detail">
-              <span>04</span>
-              <div>
-                <h3>Portfólios profissionais</h3>
-                <p>
-                  Sites para apresentar trabalho, especialidades, projetos e
-                  identidade profissional.
-                </p>
-                <span className="status-soon">
-                  Em breve
-                </span>
-              </div>
-            </article>
-
-            <article className="service-detail">
-              <span>05</span>
-              <div>
-                <h3>Soluções e integrações</h3>
-                <p>
-                  Recursos web desenvolvidos para necessidades que vão além de
-                  páginas institucionais tradicionais.
-                </p>
-                <span className="status-soon">
-                  Em breve
-                </span>
-              </div>
-            </article>
+                  {service.href ? (
+                    <Link href={service.href}>Conhecer o serviço</Link>
+                  ) : (
+                    <span className="status-soon">Em breve</span>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
