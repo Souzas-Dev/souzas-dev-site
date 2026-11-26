@@ -9,7 +9,8 @@ relacionada.
 
 ## Status
 
-Projeto em reconstrução incremental. O site anterior continua como
+Projeto em reconstrução incremental, publicado em
+[souzasdev.com](https://souzasdev.com) pela Vercel. O site anterior continua como
 referência até a migração ser concluída (ver
 [Arquitetura § Migração](docs/ARCHITECTURE.md#16-migração)).
 
@@ -109,6 +110,16 @@ Mudanças passam por branch própria e Pull Request. O CI
 
 Ao publicar uma nova página, siga o checklist em
 [docs/ROUTES.md](docs/ROUTES.md#checklist-para-publicar-uma-nova-página).
+
+## Deploy
+
+O site é publicado na Vercel, conectada a este repositório: cada PR
+mesclado na `main` gera um deploy de produção em
+[souzasdev.com](https://souzasdev.com), e cada PR recebe um deploy de
+preview. `www.souzasdev.com` redireciona para o domínio principal.
+
+Configuração, DNS e comandos de operação (deploy manual e rollback) em
+[Arquitetura § Deploy e domínio](docs/ARCHITECTURE.md#19-deploy-e-domínio).
 
 ## Documentação
 
