@@ -120,7 +120,9 @@ Responsável por componentes reutilizados entre diferentes partes da aplicação
 Estrutura atual:
 
 - `components/home`: componentes específicos da página inicial;
-- `components/site`: componentes compartilhados pela interface pública e pela estrutura global do site.
+- `components/site`: componentes compartilhados pela interface pública e pela estrutura global do site;
+- `components/service-page`: seções das páginas de serviço, de projeto e da 404 (hero, lista numerada, escopo e chamada final), com o conteúdo passado por cada página;
+- `components/seo`: dados estruturados (JSON-LD) renderizados no layout.
 
 Componentes pertencentes exclusivamente a um módulo devem permanecer dentro do próprio módulo.
 
@@ -162,7 +164,18 @@ Inclui, quando necessário:
 
 Estrutura atual:
 
-- `config/site.ts`: nome, descrição, idioma e URL pública do site. A URL pode ser sobrescrita pela variável de ambiente `SITE_URL` no build.
+- `config/site.ts`: nome, descrição, idioma, URL pública, contato, redes e fundador. A URL pode ser sobrescrita pela variável de ambiente `SITE_URL` no build (ver `.env.example`);
+- `config/routes.ts`: rotas públicas e data da última mudança de conteúdo, usadas pelo sitemap e pelos testes;
+- `config/services.ts`: serviços exibidos na home e em `/servicos`;
+- `config/projects.ts`: projetos exibidos na home e em `/cases`.
+
+### Estilos
+
+Os estilos ficam em `src/styles`, um arquivo por área (base, cabeçalho, rodapé, componentes, home, about, serviços e páginas de serviço). `src/app/globals.css` apenas importa esses arquivos, e a ordem dos imports é a ordem da cascata.
+
+### Testes
+
+`tests/smoke.test.mjs` usa o executor de testes do próprio Node (`node:test`), sem dependências extras. Depois de `npm run build`, `npm test` sobe `next start` em uma porta livre e verifica cada rota pública (status, título, descrição, canonical, imagens de compartilhamento, h1 único, link para pular ao conteúdo e JSON-LD), além de sitemap, robots, 404 e cabeçalhos de segurança.
 
 ---
 
@@ -292,8 +305,10 @@ push
 Pull Request
   ↓
 GitHub Actions
+  ├── npm audit
   ├── lint
-  └── build
+  ├── build
+  └── testes de fumaça
   ↓
 merge
 ```

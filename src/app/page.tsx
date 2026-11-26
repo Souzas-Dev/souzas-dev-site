@@ -3,10 +3,13 @@ import Link from "next/link";
 
 import { TerminalDemo } from "@/components/home/terminal-demo";
 import { projects } from "@/config/projects";
+import { services } from "@/config/services";
+import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
   title: "Souzas Dev | Desenvolvimento web em Campo Grande/MS",
+  absoluteTitle: true,
   description:
     "Sites institucionais, landing pages, catálogos digitais e soluções web personalizadas, com atendimento direto e escopo claro.",
   path: "/",
@@ -121,90 +124,23 @@ export default function Home() {
           </div>
 
           <div className="home-services__grid">
-            <article className="service-card">
-              <span className="service-card__number">
-                01
-              </span>
+            {services.map((service, index) => (
+              <article className="service-card" key={service.title}>
+                <span className="service-card__number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
-              <h3>Sites institucionais</h3>
+                <h3>{service.shortTitle ?? service.title}</h3>
 
-              <p>
-                Estruturas profissionais para apresentar a empresa, seus
-                serviços e canais de contato com clareza.
-              </p>
+                <p>{service.homeDescription}</p>
 
-              <Link href="/servicos/sites-institucionais">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                02
-              </span>
-
-              <h3>Landing pages</h3>
-
-              <p>
-                Páginas direcionadas para campanhas, ofertas, lançamentos e
-                objetivos específicos de comunicação.
-              </p>
-
-              <Link href="/servicos/landing-pages">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                03
-              </span>
-
-              <h3>Catálogos e cardápios</h3>
-
-              <p>
-                Experiências digitais organizadas para apresentar produtos,
-                serviços ou itens de forma acessível.
-              </p>
-
-              <Link href="/servicos/catalogos-cardapios">
-                Saiba mais
-              </Link>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                04
-              </span>
-
-              <h3>Portfólios</h3>
-
-              <p>
-                Espaços digitais para apresentar trabalhos, projetos e
-                especialidades com identidade própria.
-              </p>
-
-              <span className="status-soon">
-                Em breve
-              </span>
-            </article>
-
-            <article className="service-card">
-              <span className="service-card__number">
-                05
-              </span>
-
-              <h3>Soluções e integrações</h3>
-
-              <p>
-                Desenvolvimento de recursos web e integrações pensadas para
-                necessidades que vão além de uma página convencional.
-              </p>
-
-              <span className="status-soon">
-                Em breve
-              </span>
-            </article>
+                {service.href ? (
+                  <Link href={service.href}>Saiba mais</Link>
+                ) : (
+                  <span className="status-soon">Em breve</span>
+                )}
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -469,7 +405,7 @@ export default function Home() {
           <div className="home-contact__actions">
             <a
               className="button button--primary"
-              href="mailto:contato@souzasdev.com"
+              href={`mailto:${siteConfig.contact.email}`}
             >
               Vamos conversar
             </a>

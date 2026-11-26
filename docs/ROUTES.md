@@ -84,9 +84,9 @@ As rotas administrativas serão reconstruídas em etapa própria, com autentica�
 | --- | --- | --- |
 | `/404` | Página de não encontrado | Implementada em `src/app/not-found.tsx` |
 | `/robots.txt` | Diretivas para crawlers | Implementada em `src/app/robots.ts` |
-| `/sitemap.xml` | Sitemap público | Implementada em `src/app/sitemap.ts` |
+| `/sitemap.xml` | Sitemap público | Implementada em `src/app/sitemap.ts` a partir de `src/config/routes.ts` |
 
-O sitemap lista apenas rotas publicadas. Ao publicar uma nova página pública, adicione o caminho em `src/app/sitemap.ts` e crie o `opengraph-image.tsx` da rota (ver `src/lib/seo/og-image.tsx`).
+O sitemap lista apenas rotas publicadas. Ao publicar uma nova página pública, adicione o caminho e a data em `src/config/routes.ts` e crie o `opengraph-image.tsx` da rota (ver `src/lib/seo/og-image.tsx`). Os testes de fumaça passam a verificar a nova rota automaticamente. Ao mudar o texto de uma página, atualize o `lastModified` dela.
 
 ---
 ## 7. Redirects

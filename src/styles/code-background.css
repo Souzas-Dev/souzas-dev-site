@@ -1,0 +1,127 @@
+/* Global code background */
+
+.code-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  overflow: hidden;
+
+  pointer-events: none;
+  user-select: none;
+
+  color: var(--primary-light);
+
+  font-family:
+    Consolas,
+    "Courier New",
+    monospace;
+
+  font-size: 0.72rem;
+
+  opacity: 0.20;
+}
+
+.code-background__column {
+  position: relative;
+
+  min-width: 0;
+  height: 100%;
+
+  overflow: hidden;
+}
+
+.code-background__track {
+  position: absolute;
+  top: -100%;
+  inset-inline: 0;
+
+  height: 200%;
+}
+
+.code-background__stream {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+
+  height: 50%;
+
+  padding-block: 24px;
+}
+
+.code-background__column:nth-child(2n) {
+  padding-top: 38px;
+}
+
+.code-background__column:nth-child(3n) {
+  opacity: 0.65;
+}
+
+.code-background--animated .code-background__track {
+  animation: code-rain 28s linear infinite;
+
+  will-change: transform;
+}
+
+.code-background--animated
+  .code-background__column:nth-child(2n)
+  .code-background__track {
+  animation-duration: 34s;
+  animation-delay: -8s;
+}
+
+.code-background--animated
+  .code-background__column:nth-child(3n)
+  .code-background__track {
+  animation-duration: 40s;
+  animation-delay: -16s;
+}
+
+.code-background--animated
+  .code-background__column:nth-child(4n)
+  .code-background__track {
+  animation-duration: 31s;
+  animation-delay: -12s;
+}
+
+@keyframes code-rain {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 50%, 0);
+  }
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-background--animated .code-background__track {
+    animation: none;
+
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .code-background {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    font-size: 0.68rem;
+
+    opacity: 0.20;
+  }
+
+  .code-background__column:nth-child(n + 7) {
+    display: none;
+  }
+}

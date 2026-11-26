@@ -1,0 +1,236 @@
+/* Site header */
+
+.site-header {
+  position: sticky;
+  z-index: 100;
+  top: 0;
+
+  height: var(--header-height);
+
+  border-bottom: 1px solid var(--border);
+
+  background: rgba(8, 10, 18, 0.86);
+  backdrop-filter: blur(18px);
+}
+
+.site-header__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 100%;
+}
+
+.site-header__logo {
+  font-family:
+    Consolas,
+    "Courier New",
+    monospace;
+
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.site-header__logo:hover {
+  color: var(--primary-light);
+}
+
+.site-header__navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-header__link {
+  position: relative;
+
+  color: var(--muted);
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition: color var(--transition);
+}
+
+.site-header__link::after {
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: var(--primary);
+
+  content: "";
+
+  transform: scaleX(0);
+
+  transition: transform var(--transition);
+}
+
+.site-header__link:hover {
+  color: var(--text);
+}
+
+.site-header__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Página atual (aria-current="page") ou seção atual (aria-current="true"). */
+.site-header__link[aria-current] {
+  color: var(--text);
+}
+
+.site-header__link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.site-header__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding-inline: 18px;
+
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  border-radius: 10px;
+
+  background: rgba(139, 92, 246, 0.08);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.site-header__cta:hover {
+  border-color: rgba(139, 92, 246, 0.7);
+  background: rgba(139, 92, 246, 0.18);
+
+  transform: translateY(-2px);
+}
+
+.site-header__menu-button {
+  display: none;
+
+  width: 46px;
+  height: 46px;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  cursor: pointer;
+}
+
+.site-header__menu-button span {
+  display: block;
+
+  width: 22px;
+  height: 2px;
+
+  border-radius: 999px;
+
+  background: currentColor;
+
+  transition:
+    transform var(--transition),
+    opacity var(--transition);
+}
+
+.site-header__menu-button[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.site-header__menu-button[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.site-header__menu-button[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .site-header__content {
+    position: relative;
+  }
+
+  .site-header__menu-button {
+    display: flex;
+  }
+
+  .site-header__navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+
+    padding: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+
+    background: var(--background-soft);
+
+    box-shadow:
+      0 24px 60px
+      rgba(0, 0, 0, 0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-8px);
+
+    transition:
+      opacity var(--transition),
+      visibility var(--transition),
+      transform var(--transition);
+  }
+
+  .site-header__navigation--open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+  .site-header__link {
+    padding: 12px 10px;
+  }
+
+  .site-header__link::after {
+    display: none;
+  }
+
+  .site-header__link[aria-current] {
+    border-radius: 8px;
+
+    background: rgba(139, 92, 246, 0.12);
+  }
+
+  .site-header__cta {
+    margin-top: 8px;
+  }
+}

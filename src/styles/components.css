@@ -1,0 +1,90 @@
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding-inline: 24px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  font-weight: 800;
+
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button--primary {
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary-strong),
+      var(--primary-dark)
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 16px 40px
+    rgba(109, 40, 217, 0.24);
+}
+
+.button--primary:hover {
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary-dark),
+      var(--primary-deep)
+    );
+}
+
+.button--secondary {
+  border-color: var(--border-strong);
+
+  background:
+    rgba(255, 255, 255, 0.025);
+}
+
+.button--secondary:hover {
+  border-color:
+    rgba(139, 92, 246, 0.6);
+
+  background:
+    rgba(139, 92, 246, 0.06);
+}
+
+/* Status de conteúdo ainda não publicado */
+
+.status-soon {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+
+  margin-top: auto;
+  padding-top: 28px;
+
+  color: var(--muted);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.service-detail .status-soon,
+.project-card__content .status-soon {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.project-card__content .status-soon {
+  margin-top: 30px;
+}
