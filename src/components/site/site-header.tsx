@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { siteConfig } from "@/config/site";
+
 const navigation = [
   { href: "/", label: "Início" },
   { href: "/sobre", label: "Sobre" },
@@ -108,13 +110,16 @@ export function SiteHeader() {
             </Link>
           ))}
 
-          <Link
+          <a
             className="site-header__cta"
-            href="/#contato"
+            href={siteConfig.contact.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setIsMenuOpen(false)}
           >
             Vamos conversar
-          </Link>
+            <span className="visually-hidden"> no WhatsApp (abre em nova aba)</span>
+          </a>
         </nav>
       </div>
     </header>

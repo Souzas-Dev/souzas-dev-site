@@ -4,6 +4,7 @@ import {
   ServicePagePurpose,
   ServicePageScope,
 } from "@/components/service-page/service-page-sections";
+import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
@@ -69,7 +70,10 @@ export default function CatalogosCardapiosPage() {
           "Catálogos e cardápios digitais organizam informações para facilitar a consulta e a apresentação do que seu negócio oferece.",
           "Cada projeto considera o conteúdo disponível, o público e os canais de atendimento necessários.",
         ]}
-        action={{ href: "/#contato", label: "Conversar sobre um projeto" }}
+        action={{
+          href: siteConfig.contact.whatsapp.url,
+          label: "Conversar sobre um projeto",
+        }}
       />
 
       <ServicePagePurpose

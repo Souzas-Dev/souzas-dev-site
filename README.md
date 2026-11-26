@@ -35,8 +35,10 @@ Implementado:
 - CI com auditoria de dependências, lint, build e testes, e Dependabot
   semanal.
 
-O contato é feito por e-mail (`mailto:`); o formulário de contato está
-planejado para uma etapa posterior.
+O contato é feito pelo WhatsApp (botões "Conversar sobre um projeto",
+"Vamos conversar" e seção de contato da home, com mensagem inicial
+pronta) e por e-mail. Os canais ficam em `src/config/site.ts`. O
+formulário de contato está planejado para uma etapa posterior.
 
 ## Stack
 

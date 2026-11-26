@@ -169,7 +169,10 @@ aplicação.
 Estrutura atual:
 
 - `components/site`: estrutura global do site — cabeçalho (menu
-  responsivo com página atual marcada), rodapé e background de código;
+  responsivo com página atual marcada), rodapé, background de código e
+  `ActionLink` (escolhe `<Link>` para rotas internas e `<a>` em nova
+  aba, com aviso para leitores de tela, para links externos como o
+  WhatsApp);
 - `components/home`: componentes específicos da página inicial (terminal
   animado);
 - `components/service-page`: seções compartilhadas pelas páginas de
@@ -229,7 +232,9 @@ Os arquivos não fazem leitura de banco nem de serviços externos.
 Estrutura atual:
 
 - `config/site.ts`: nome, descrição, idioma, URL pública, cor do tema,
-  contato, redes sociais e fundador. A URL pode ser sobrescrita pela
+  contato (e-mail e WhatsApp, com o link `wa.me` e a mensagem inicial),
+  redes sociais e fundador. É a única fonte desses dados: cabeçalho,
+  rodapé, botões de contato e dados estruturados leem daqui. A URL pode ser sobrescrita pela
   variável de ambiente `SITE_URL` no build (ver `.env.example`);
 - `config/routes.ts`: rotas públicas publicadas e a data da última
   mudança de conteúdo de cada uma. Alimenta o sitemap e os testes. Não
@@ -378,7 +383,7 @@ durante a reconstrução.
 | 4. Componentização | Em andamento (seções de página de serviço e listas em `config`) |
 | 5. Cases | Em andamento (dois cases publicados) |
 | 6. Demonstrações | Planejada |
-| 7. Formulário de contato | Planejada (hoje o contato é por e-mail) |
+| 7. Formulário de contato | Planejada (hoje o contato é por WhatsApp e e-mail) |
 | 8. Persistência | Planejada |
 | 9. Autenticação | Planejada |
 | 10. Painel administrativo | Planejada |

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { TerminalDemo } from "@/components/home/terminal-demo";
+import { ActionLink } from "@/components/site/action-link";
 import { projects } from "@/config/projects";
 import { services } from "@/config/services";
 import { siteConfig } from "@/config/site";
@@ -37,12 +38,12 @@ export default function Home() {
             </p>
 
             <div className="home-hero__actions">
-              <Link
+              <ActionLink
                 className="button button--primary"
-                href="/#contato"
+                href={siteConfig.contact.whatsapp.url}
               >
                 Solicitar análise do projeto
-              </Link>
+              </ActionLink>
 
               <Link
                 className="button button--secondary"
@@ -400,15 +401,27 @@ export default function Home() {
               Conte o que você precisa e vamos entender o cenário, o objetivo
               e o melhor caminho para transformar a ideia em uma solução web.
             </p>
+
+            <p className="home-contact__details">
+              <span>WhatsApp {siteConfig.contact.whatsapp.display}</span>
+              <span>{siteConfig.contact.email}</span>
+            </p>
           </div>
 
           <div className="home-contact__actions">
-            <a
+            <ActionLink
               className="button button--primary"
+              href={siteConfig.contact.whatsapp.url}
+            >
+              Conversar no WhatsApp
+            </ActionLink>
+
+            <ActionLink
+              className="button button--secondary"
               href={`mailto:${siteConfig.contact.email}`}
             >
-              Vamos conversar
-            </a>
+              Enviar e-mail
+            </ActionLink>
           </div>
         </div>
       </section>

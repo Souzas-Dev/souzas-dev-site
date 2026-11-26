@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { ActionLink } from "@/components/site/action-link";
+import { siteConfig } from "@/config/site";
 
 // Seções compartilhadas pelas páginas de serviço, de projeto e pela 404.
 // Mantêm a mesma marcação e as mesmas classes (ver
@@ -56,9 +57,9 @@ export function ServicePageHero({
           ))}
 
           {action ? (
-            <Link className="button button--primary" href={action.href}>
+            <ActionLink className="button button--primary" href={action.href}>
               {action.label}
-            </Link>
+            </ActionLink>
           ) : null}
         </div>
       </div>
@@ -127,7 +128,10 @@ export function ServicePageCta({
   id,
   title,
   description,
-  primaryAction = { href: "/#contato", label: "Conversar sobre um projeto" },
+  primaryAction = {
+    href: siteConfig.contact.whatsapp.url,
+    label: "Conversar sobre um projeto",
+  },
   secondaryAction,
 }: {
   id: string;
@@ -146,16 +150,16 @@ export function ServicePageCta({
         </div>
 
         <div className="service-page-cta__actions">
-          <Link className="button button--primary" href={primaryAction.href}>
+          <ActionLink className="button button--primary" href={primaryAction.href}>
             {primaryAction.label}
-          </Link>
+          </ActionLink>
 
-          <Link
+          <ActionLink
             className="button button--secondary"
             href={secondaryAction.href}
           >
             {secondaryAction.label}
-          </Link>
+          </ActionLink>
         </div>
       </div>
     </section>

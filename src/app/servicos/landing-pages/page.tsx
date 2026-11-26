@@ -4,6 +4,7 @@ import {
   ServicePagePurpose,
   ServicePageScope,
 } from "@/components/service-page/service-page-sections";
+import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
@@ -69,7 +70,10 @@ export default function LandingPagesPage() {
           "Uma landing page reúne as informações essenciais de uma campanha, oferta, lançamento ou iniciativa em uma experiência direcionada a um objetivo específico.",
           "O conteúdo e os caminhos de contato são organizados conforme a necessidade do projeto, sem promessas de resultados automáticos.",
         ]}
-        action={{ href: "/#contato", label: "Conversar sobre um projeto" }}
+        action={{
+          href: siteConfig.contact.whatsapp.url,
+          label: "Conversar sobre um projeto",
+        }}
       />
 
       <ServicePagePurpose

@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ActionLink } from "@/components/site/action-link";
+import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
@@ -37,12 +39,12 @@ export default function AboutPage() {
               escopo claro e decisões técnicas compatíveis com seus objetivos.
             </p>
 
-            <Link
+            <ActionLink
               className="button button--primary"
-              href="/#contato"
+              href={siteConfig.contact.whatsapp.url}
             >
               Conversar sobre um projeto
-            </Link>
+            </ActionLink>
           </div>
         </div>
       </section>
@@ -262,12 +264,12 @@ export default function AboutPage() {
           </div>
 
           <div className="about-cta__actions">
-            <Link
+            <ActionLink
               className="button button--primary"
-              href="/#contato"
+              href={siteConfig.contact.whatsapp.url}
             >
               Conversar sobre um projeto
-            </Link>
+            </ActionLink>
 
             <Link
               className="button button--secondary"

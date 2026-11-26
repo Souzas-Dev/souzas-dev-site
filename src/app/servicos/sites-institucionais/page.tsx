@@ -4,6 +4,7 @@ import {
   ServicePagePurpose,
   ServicePageScope,
 } from "@/components/service-page/service-page-sections";
+import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
@@ -69,7 +70,10 @@ export default function InstitutionalSitesPage() {
           "Um site institucional organiza as principais informações do negócio e oferece um ponto de referência próprio para clientes, parceiros e pessoas que querem conhecer melhor a empresa.",
           "A estrutura é pensada de acordo com o conteúdo e os objetivos do projeto, sem adicionar complexidade desnecessária.",
         ]}
-        action={{ href: "/#contato", label: "Conversar sobre um projeto" }}
+        action={{
+          href: siteConfig.contact.whatsapp.url,
+          label: "Conversar sobre um projeto",
+        }}
       />
 
       <ServicePagePurpose
