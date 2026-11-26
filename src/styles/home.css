@@ -1429,10 +1429,25 @@
   line-height: 1.85;
 }
 
+/* Botões empilhados com a mesma largura, alinhados à direita. */
 .home-contact__actions {
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-self: end;
+  gap: 14px;
+}
+
+.home-contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  margin: 24px 0 0;
+
+  color: var(--text-soft);
+
+  font-weight: 600;
 }
 
 .home-contact__actions .button {
@@ -1449,7 +1464,7 @@
   }
 
   .home-contact__actions {
-    justify-content: flex-start;
+    justify-self: start;
   }
 }
 

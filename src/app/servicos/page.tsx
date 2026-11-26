@@ -1,6 +1,8 @@
 import Link from "next/link";
 
+import { ActionLink } from "@/components/site/action-link";
 import { services } from "@/config/services";
+import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
@@ -129,9 +131,12 @@ export default function ServicesPage() {
           </div>
 
           <div className="services-cta__actions">
-            <Link className="button button--primary" href="/#contato">
+            <ActionLink
+              className="button button--primary"
+              href={siteConfig.contact.whatsapp.url}
+            >
               Conversar sobre um projeto
-            </Link>
+            </ActionLink>
 
             <Link className="button button--secondary" href="/sobre">
               Conhecer a Souzas Dev

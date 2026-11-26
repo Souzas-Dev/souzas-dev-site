@@ -18,6 +18,7 @@ function buildStructuredData() {
         url: siteUrl,
         image: new URL("/opengraph-image", siteConfig.url).toString(),
         email: siteConfig.contact.email,
+        telephone: siteConfig.contact.whatsapp.phone,
         address: {
           "@type": "PostalAddress",
           addressLocality: siteConfig.contact.city,

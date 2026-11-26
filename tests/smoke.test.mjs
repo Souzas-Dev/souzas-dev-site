@@ -133,6 +133,28 @@ describe("rotas públicas", () => {
     assert.ok(currentLink("true").test(subpage), "Serviços sem aria-current=true");
   });
 
+  test("contato leva ao WhatsApp e ao e-mail", async () => {
+    const { whatsapp, email } = siteConfig.contact;
+    const escapedWhatsApp = whatsapp.url.replaceAll("&", "&amp;");
+
+    const { body } = await get("/");
+    assert.ok(body.includes(`href="${escapedWhatsApp}"`), "home sem link do WhatsApp");
+    assert.ok(body.includes(`href="mailto:${email}"`), "home sem link de e-mail");
+    assert.ok(body.includes(whatsapp.display), "home sem o número exibido");
+    assert.ok(!body.includes("/#contato\""), "ainda há link para /#contato");
+
+    const jsonLd = JSON.parse(
+      body.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)[1],
+    );
+    const business = jsonLd["@graph"][0];
+    assert.equal(business.telephone, whatsapp.phone);
+    assert.equal(business.email, email);
+
+    // Páginas de serviço: botão principal vai direto ao WhatsApp.
+    const { body: service } = await get("/servicos/landing-pages");
+    assert.ok(service.includes(`href="${escapedWhatsApp}"`), "serviço sem WhatsApp");
+  });
+
   test("cada rota tem imagem de compartilhamento", async () => {
     for (const { path } of publicRoutes) {
       const imagePath = path === "/" ? "/opengraph-image" : `${path}/opengraph-image`;

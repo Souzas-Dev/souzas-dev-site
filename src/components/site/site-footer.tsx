@@ -60,6 +60,15 @@ export function SiteFooter() {
 
           <p>{contact.city} — {contact.region}</p>
 
+          <a
+            href={contact.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp {contact.whatsapp.display}
+            <span className="visually-hidden"> (abre em nova aba)</span>
+          </a>
+
           <a href={`mailto:${contact.email}`}>
             {contact.email}
           </a>
@@ -72,6 +81,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
             >
               {profile.label}
+              <span className="visually-hidden"> (abre em nova aba)</span>
             </a>
           ))}
         </div>

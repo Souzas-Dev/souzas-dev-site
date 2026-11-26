@@ -19,7 +19,16 @@ export const siteConfig = {
     role: "Fundador e Desenvolvedor Web",
   },
   contact: {
-    email: "contato@souzasdev.com",
+    email: "eduardosouza@souzasdev.com",
+    whatsapp: {
+      // Exibição no site e telefone no formato internacional (E.164).
+      display: "(67) 98119-3789",
+      phone: "+5567981193789",
+      // Link do WhatsApp com mensagem inicial já preenchida.
+      url: `https://wa.me/5567981193789?text=${encodeURIComponent(
+        "Olá! Vim pelo site da Souzas Dev e gostaria de conversar sobre um projeto.",
+      )}`,
+    },
     city: "Campo Grande",
     region: "MS",
     country: "BR",
