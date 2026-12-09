@@ -3,16 +3,17 @@ import Link from "next/link";
 
 import { TerminalDemo } from "@/components/home/terminal-demo";
 import { ActionLink } from "@/components/site/action-link";
+import { PackagesSection } from "@/components/site/packages-section";
 import { projects } from "@/config/projects";
 import { services } from "@/config/services";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Souzas Dev | Desenvolvimento web em Campo Grande/MS",
+  title: "Souzas Dev | Sites e landing pages para pequenos negócios em Campo Grande/MS",
   absoluteTitle: true,
   description:
-    "Sites institucionais, landing pages, catálogos digitais e soluções web personalizadas, com atendimento direto e escopo claro.",
+    "Sites e landing pages para pequenos negócios de Campo Grande/MS. Pacotes a partir de R$ 990, prazo definido e atendimento direto pelo WhatsApp.",
   path: "/",
 });
 
@@ -27,14 +28,14 @@ export default function Home() {
             </p>
 
             <h1>
-              Sites e soluções web para fortalecer
-              <span> a presença digital do seu negócio.</span>
+              Sites e landing pages para
+              <span> pequenos negócios de Campo Grande.</span>
             </h1>
 
             <p className="home-hero__description">
-              A Souzas Dev desenvolve sites institucionais, landing pages,
-              catálogos digitais e soluções web personalizadas, com atendimento
-              direto, escopo claro e estrutura preparada para evoluir.
+              A Souzas Dev cria sites institucionais e landing pages para
+              quem quer ser encontrado e contatado online, com pacotes a
+              partir de R$ 990, prazo definido e atendimento direto.
             </p>
 
             <div className="home-hero__actions">
@@ -47,9 +48,9 @@ export default function Home() {
 
               <Link
                 className="button button--secondary"
-                href="/servicos"
+                href="#pacotes"
               >
-                Conhecer os serviços
+                Ver pacotes e preços
               </Link>
             </div>
 
@@ -135,16 +136,14 @@ export default function Home() {
 
                 <p>{service.homeDescription}</p>
 
-                {service.href ? (
-                  <Link href={service.href}>Saiba mais</Link>
-                ) : (
-                  <span className="status-soon">Em breve</span>
-                )}
+                <Link href={service.href}>Saiba mais</Link>
               </article>
             ))}
           </div>
         </div>
       </section>
+
+      <PackagesSection id="home-packages-title" />
 
       <section
         className="home-process"
@@ -221,7 +220,7 @@ export default function Home() {
               </p>
 
               <h2 id="home-projects-title">
-                Projetos que mostram como uma ideia pode ganhar estrutura.
+                Projetos e primeiros cases.
               </h2>
             </div>
 
@@ -252,6 +251,15 @@ export default function Home() {
                 </div>
               </article>
             ))}
+
+            <article className="cases-soon">
+              <h3>Primeiros cases em breve</h3>
+
+              <p>
+                Os primeiros projetos para clientes serão publicados aqui,
+                com autorização de cada um.
+              </p>
+            </article>
           </div>
         </div>
       </section>

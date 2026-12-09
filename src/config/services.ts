@@ -1,7 +1,6 @@
 // Serviços exibidos na home e em /servicos.
-// Serviços sem `href` ainda não têm página publicada e aparecem como
-// "Em breve". Ao publicar a página, informe o `href` e adicione a rota
-// em src/config/routes.ts.
+// Só entram aqui serviços com página publicada (adicione a rota em
+// src/config/routes.ts). Evite cards "Em breve".
 type Service = {
   title: string;
   // Nome mais curto usado no card da home, quando diferente de `title`.
@@ -10,7 +9,7 @@ type Service = {
   homeDescription: string;
   // Texto da lista em /servicos.
   description: string;
-  href?: string;
+  href: string;
 };
 
 export const services: readonly Service[] = [
@@ -37,20 +36,5 @@ export const services: readonly Service[] = [
     description:
       "Estruturas digitais para organizar produtos, serviços, informações e formas de contato.",
     href: "/servicos/catalogos-cardapios",
-  },
-  {
-    title: "Portfólios profissionais",
-    shortTitle: "Portfólios",
-    homeDescription:
-      "Espaços digitais para apresentar trabalhos, projetos e especialidades com identidade própria.",
-    description:
-      "Sites para apresentar trabalho, especialidades, projetos e identidade profissional.",
-  },
-  {
-    title: "Soluções e integrações",
-    homeDescription:
-      "Desenvolvimento de recursos web e integrações pensadas para necessidades que vão além de uma página convencional.",
-    description:
-      "Recursos web desenvolvidos para necessidades que vão além de páginas institucionais tradicionais.",
   },
 ];

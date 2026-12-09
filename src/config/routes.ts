@@ -8,13 +8,12 @@
 // Este arquivo não deve importar outros módulos: os testes o carregam
 // diretamente pelo Node.
 export const publicRoutes = [
-  { path: "/", lastModified: "2026-11-25" },
-  { path: "/sobre", lastModified: "2026-11-25" },
-  { path: "/servicos", lastModified: "2026-11-25" },
-  { path: "/servicos/sites-institucionais", lastModified: "2026-11-25" },
-  { path: "/servicos/landing-pages", lastModified: "2026-11-25" },
-  { path: "/servicos/catalogos-cardapios", lastModified: "2026-11-25" },
-  { path: "/cases", lastModified: "2026-11-25" },
-  { path: "/cases/souzas-dev", lastModified: "2026-11-25" },
-  { path: "/cases/estacao-cafe-prosa", lastModified: "2026-11-25" },
+  { path: "/", lastModified: "2026-12-09" },
+  { path: "/sobre", lastModified: "2026-12-09" },
+  { path: "/servicos", lastModified: "2026-12-09" },
+  { path: "/servicos/sites-institucionais", lastModified: "2026-12-09" },
+  { path: "/servicos/landing-pages", lastModified: "2026-12-09" },
+  { path: "/servicos/catalogos-cardapios", lastModified: "2026-12-09" },
+  { path: "/cases", lastModified: "2026-12-09" },
+  { path: "/cases/souzas-dev", lastModified: "2026-12-09" },
 ] as const;

@@ -18,7 +18,7 @@ Situações usadas nas tabelas:
 ## Resumo
 
 - Implementadas: `/`, `/sobre`, `/servicos`, três páginas de serviço,
-  `/cases` e dois cases (9 rotas públicas), além de 404, `robots.txt` e
+  `/cases` e um case (8 rotas públicas), além de 404, `robots.txt` e
   `sitemap.xml`;
 - planejadas: duas páginas de serviço, conteúdos, labs, autenticação e
   administração.
@@ -55,7 +55,7 @@ página, informe o `href`.
 | --- | --- | --- |
 | `/cases` | Listagem de projetos | Implementada |
 | `/cases/souzas-dev` | Case da própria Souzas Dev | Implementada |
-| `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa (estudo conceitual) | Implementada |
+| `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa () | Implementada |
 
 A lista de projetos fica em `src/config/projects.ts` e alimenta a home e
 `/cases`.
