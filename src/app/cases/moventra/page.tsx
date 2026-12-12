@@ -86,11 +86,11 @@ export default function MoventraCasePage() {
   return (
     <main id="conteudo-principal">
       <ServicePageHero
-        eyebrow="Produto próprio · Em produção"
+        eyebrow="Produto próprio · Ciclo concluído"
         title="Moventra: gestão de entregas do pedido ao recebimento."
         paragraphs={[
           "Sistema web desenvolvido pela Souzas Dev para organizar a rotina de entregas de uma operação de saúde, com controle de cada etapa, auditoria e uso no celular, inclusive sem internet.",
-          "O ciclo de desenvolvimento foi concluído e publicado em produção em 02/09/2026. Este case descreve o que foi construído; não divulga números de uso, clientes ou ganhos de desempenho.",
+          "O ciclo de desenvolvimento foi concluído e publicado em 02/09/2026; o ambiente publicado está desativado no momento. Este case descreve o que foi construído; não divulga números de uso, clientes ou ganhos de desempenho.",
         ]}
         action={{ href: "/cases", label: "Ver todos os projetos" }}
       />
@@ -106,7 +106,7 @@ export default function MoventraCasePage() {
         id="case-moventra-entregas-title"
         eyebrow="O que foi construído"
         title="Do cadastro da entrega ao comprovante de recebimento."
-        description="Funcionalidades implementadas e em produção."
+        description="Funcionalidades implementadas e validadas por testes automatizados."
         items={entregas}
       />
 

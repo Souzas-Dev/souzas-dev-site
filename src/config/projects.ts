@@ -8,7 +8,7 @@ export const projects = [
     name: "Moventra",
     title: "Gestão de entregas do pedido ao recebimento",
     summary:
-      "Sistema web em produção para controlar o ciclo das entregas, com auditoria, perfis de acesso e uso offline no celular.",
+      "Sistema web concluído para controlar o ciclo das entregas, com auditoria, perfis de acesso e uso offline no celular.",
   },
   {
     slug: "souzas-dev",

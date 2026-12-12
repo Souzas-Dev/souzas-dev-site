@@ -6,7 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return createOgImage({
-    tag: "Produto próprio · Em produção",
+    tag: "Produto próprio · Ciclo concluído",
     title: "Moventra: gestão de entregas",
     subtitle: "Sistema web com auditoria, segurança e uso offline no celular.",
     path: "/cases/moventra",
