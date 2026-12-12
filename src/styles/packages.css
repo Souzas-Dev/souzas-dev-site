@@ -1,0 +1,163 @@
+/* Pacotes e preços */
+
+.packages {
+  position: relative;
+  padding: 96px 0;
+}
+
+.packages__header {
+  max-width: 760px;
+  margin-bottom: 48px;
+}
+
+.packages__header h2 {
+  margin: 0;
+
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.packages__header p:last-child {
+  margin: 20px 0 0;
+
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.packages__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding: 32px 28px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  background: var(--surface);
+}
+
+.package-card--highlight {
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.package-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.package-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+
+  margin: 0;
+}
+
+.package-card__price strong {
+  font-size: 2.2rem;
+  letter-spacing: -0.04em;
+}
+
+.package-card__price span {
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.package-card__summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.package-card ul {
+  display: grid;
+  gap: 10px;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text-soft);
+  font-size: 0.95rem;
+
+  list-style: none;
+}
+
+.package-card li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.package-card li::before {
+  content: "✓";
+
+  position: absolute;
+  left: 0;
+
+  color: var(--primary-light);
+}
+
+.package-card__deadline {
+  margin: auto 0 0;
+  padding-top: 8px;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.packages__terms {
+  display: grid;
+  gap: 8px;
+
+  margin: 40px 0 0;
+  padding: 0;
+
+  color: var(--muted);
+  font-size: 0.92rem;
+
+  list-style: none;
+}
+
+@media (max-width: 980px) {
+  .packages__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .packages {
+    padding: 72px 0;
+  }
+}
+
+/* Espaço honesto para os primeiros cases */
+
+.cases-soon {
+  padding: 32px 28px;
+
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.cases-soon h3,
+.cases-soon h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.cases-soon p {
+  margin: 0;
+  max-width: 620px;
+
+  color: var(--muted);
+  line-height: 1.8;
+}

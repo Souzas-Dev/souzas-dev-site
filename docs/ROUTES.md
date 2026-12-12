@@ -54,8 +54,9 @@ página, informe o `href`.
 | Rota | Finalidade | Situação |
 | --- | --- | --- |
 | `/cases` | Listagem de projetos | Implementada |
+| `/cases/moventra` | Case do sistema Moventra | Implementada |
 | `/cases/souzas-dev` | Case da própria Souzas Dev | Implementada |
-| `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa (estudo conceitual) | Implementada |
+| `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa () | Implementada |
 
 A lista de projetos fica em `src/config/projects.ts` e alimenta a home e
 `/cases`.

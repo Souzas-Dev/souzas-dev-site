@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { ActionLink } from "@/components/site/action-link";
+import { PackagesSection } from "@/components/site/packages-section";
 import { services } from "@/config/services";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo/page-metadata";
@@ -8,7 +9,7 @@ import { createPageMetadata } from "@/lib/seo/page-metadata";
 export const metadata = createPageMetadata({
   title: "Serviços",
   description:
-    "Sites institucionais, landing pages, catálogos, portfólios e soluções web estruturados de acordo com a necessidade de cada projeto.",
+    "Landing page a partir de R$ 990 e site institucional a partir de R$ 2.290 para pequenos negócios de Campo Grande/MS. Veja pacotes, prazos e o que está incluso.",
   path: "/servicos",
 });
 
@@ -20,15 +21,16 @@ export default function ServicesPage() {
           <p className="section-eyebrow">Serviços</p>
 
           <h1>
-            Soluções web pensadas para a necessidade real de cada projeto.
+            Sites e landing pages para pequenos negócios de Campo Grande.
           </h1>
 
           <p className="services-hero__description">
-            Da presença institucional a soluções com integrações, cada projeto
-            é estruturado com clareza, organização e espaço para evoluir.
+            Pacotes com escopo, prazo e preço definidos, para você saber o que
+            vai receber antes de começar.
           </p>
         </div>
       </section>
+      <PackagesSection id="services-packages-title" />
       <section
         className="services-list"
         aria-labelledby="services-list-title"
@@ -52,11 +54,7 @@ export default function ServicesPage() {
 
                   <p>{service.description}</p>
 
-                  {service.href ? (
-                    <Link href={service.href}>Conhecer o serviço</Link>
-                  ) : (
-                    <span className="status-soon">Em breve</span>
-                  )}
+                  <Link href={service.href}>Conhecer o serviço</Link>
                 </div>
               </article>
             ))}

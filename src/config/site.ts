@@ -7,7 +7,7 @@ const DEFAULT_SITE_URL = "https://souzasdev.com";
 export const siteConfig = {
   name: "Souzas Dev",
   description:
-    "Desenvolvimento web com organização, transparência e responsabilidade.",
+    "Sites e landing pages para pequenos negócios de Campo Grande/MS, com preço claro, prazo definido e atendimento direto.",
   locale: "pt_BR",
   // `||` (e não `??`) para que SITE_URL vazia, como no .env.example,
   // também use o padrão.
