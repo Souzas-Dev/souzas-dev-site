@@ -3,6 +3,14 @@
 // trabalho contratado ou resultados comerciais.
 export const projects = [
   {
+    slug: "moventra",
+    kind: "Produto próprio",
+    name: "Moventra",
+    title: "Gestão de entregas do pedido ao recebimento",
+    summary:
+      "Sistema web concluído para controlar o ciclo das entregas, com auditoria, perfis de acesso e uso offline no celular.",
+  },
+  {
     slug: "souzas-dev",
     kind: "Projeto próprio",
     name: "Souzas Dev",

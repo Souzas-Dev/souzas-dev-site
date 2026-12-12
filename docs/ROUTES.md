@@ -54,6 +54,7 @@ página, informe o `href`.
 | Rota | Finalidade | Situação |
 | --- | --- | --- |
 | `/cases` | Listagem de projetos | Implementada |
+| `/cases/moventra` | Case do sistema Moventra | Implementada |
 | `/cases/souzas-dev` | Case da própria Souzas Dev | Implementada |
 | `/cases/estacao-cafe-prosa` | Case Estação Café & Prosa () | Implementada |
 

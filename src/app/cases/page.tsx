@@ -7,7 +7,7 @@ import { createPageMetadata } from "@/lib/seo/page-metadata";
 export const metadata = createPageMetadata({
   title: "Projetos",
   description:
-    "Projeto próprio da Souzas Dev e espaço para os primeiros cases de clientes de Campo Grande/MS, publicados com autorização.",
+    "Projetos próprios da Souzas Dev e espaço para os primeiros cases de clientes de Campo Grande/MS, publicados com autorização.",
   path: "/cases",
 });
 
@@ -18,7 +18,7 @@ export default function CasesPage() {
         eyebrow="Projetos"
         title="Projetos que mostram como uma ideia ganha estrutura."
         paragraphs={[
-          "Por enquanto, o único projeto publicado é o próprio site da Souzas Dev.",
+          "Dois projetos próprios publicados: o sistema Moventra e o site da Souzas Dev.",
           "Os cases de clientes entram aqui conforme forem entregues e autorizados. Nenhum cliente ou depoimento é inventado.",
         ]}
       />
