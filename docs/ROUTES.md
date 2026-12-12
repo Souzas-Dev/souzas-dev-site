@@ -18,7 +18,7 @@ Situações usadas nas tabelas:
 ## Resumo
 
 - Implementadas: `/`, `/sobre`, `/servicos`, três páginas de serviço,
-  `/cases` e dois cases (9 rotas públicas), além de 404, `robots.txt` e
+  `/cases` e um case (8 rotas públicas), além de 404, `robots.txt` e
   `sitemap.xml`;
 - planejadas: duas páginas de serviço, conteúdos, labs, autenticação e
   administração.
