@@ -18,7 +18,7 @@ export default function CasesPage() {
         eyebrow="Projetos"
         title="Projetos que mostram como uma ideia ganha estrutura."
         paragraphs={[
-          "Dois projetos próprios publicados: o sistema Moventra, em produção, e o site da Souzas Dev.",
+          "Dois projetos próprios publicados: o sistema Moventra e o site da Souzas Dev.",
           "Os cases de clientes entram aqui conforme forem entregues e autorizados. Nenhum cliente ou depoimento é inventado.",
         ]}
       />
