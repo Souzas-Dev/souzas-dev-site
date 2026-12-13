@@ -17,8 +17,8 @@ Situações usadas nas tabelas:
 
 ## Resumo
 
-- Implementadas: `/`, `/sobre`, `/servicos`, três páginas de serviço,
-  `/cases` e um case (8 rotas públicas), além de 404, `robots.txt` e
+- Implementadas: `/`, `/sobre`, `/servicos`, quatro páginas de serviço,
+  `/cases` e um case (9 rotas públicas), além de 404, `robots.txt` e
   `sitemap.xml`;
 - planejadas: duas páginas de serviço, conteúdos, labs, autenticação e
   administração.
@@ -40,6 +40,7 @@ Situações usadas nas tabelas:
 | `/servicos/sites-institucionais` | Sites institucionais | Implementada |
 | `/servicos/landing-pages` | Landing pages | Implementada |
 | `/servicos/catalogos-cardapios` | Catálogos e cardápios | Implementada |
+| `/servicos/suporte-tecnico` | Suporte técnico em Campo Grande | Implementada |
 | `/servicos/portfolios` | Portfólios profissionais | Planejada (aparece como "Em breve") |
 | `/servicos/solucoes-integracoes` | Soluções e integrações | Planejada (aparece como "Em breve") |
 

@@ -582,6 +582,14 @@
   grid-column: span 3;
 }
 
+/* Com exatamente 4 serviços, o último ocupa a linha inteira. */
+@media (min-width: 1001px) {
+  .service-card:nth-child(4):last-child {
+    grid-column: span 6;
+    min-height: 0;
+  }
+}
+
 .service-card:hover {
   transform: translateY(-5px);
 
