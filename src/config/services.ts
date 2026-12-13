@@ -37,4 +37,12 @@ export const services: readonly Service[] = [
       "Estruturas digitais para organizar produtos, serviços, informações e formas de contato.",
     href: "/servicos/catalogos-cardapios",
   },
+  {
+    title: "Suporte técnico",
+    homeDescription:
+      "Atendimento para computadores, notebooks, Wi-Fi e impressoras em Campo Grande, presencial ou remoto.",
+    description:
+      "Formatação, lentidão, vírus, redes e impressoras, com orçamento combinado antes de começar.",
+    href: "/servicos/suporte-tecnico",
+  },
 ];

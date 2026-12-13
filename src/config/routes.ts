@@ -14,6 +14,7 @@ export const publicRoutes = [
   { path: "/servicos/sites-institucionais", lastModified: "2026-12-09" },
   { path: "/servicos/landing-pages", lastModified: "2026-12-09" },
   { path: "/servicos/catalogos-cardapios", lastModified: "2026-12-09" },
+  { path: "/servicos/suporte-tecnico", lastModified: "2026-12-13" },
   { path: "/cases", lastModified: "2026-12-09" },
   { path: "/cases/moventra", lastModified: "2026-12-12" },
   { path: "/cases/souzas-dev", lastModified: "2026-12-09" },
